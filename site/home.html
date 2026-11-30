@@ -193,9 +193,7 @@ a:hover .cvh{opacity:1}
 #work a[data-p="mnemonic"]{grid-column:span 4}
 #work a[data-p="baidu"]{grid-column:span 7}
 #work a[data-p="petkeley"]{grid-column:span 5}
-#work a[data-p="harris"]>div:first-child{height:auto!important;aspect-ratio:3/2}
-#work a[data-p="mnemonic"]>div:first-child{height:var(--hh,480px)!important}
-#work a[data-p="harris"] video.cv{object-position:50% 50%}
+#work a[data-p="harris"]>div:first-child,#work a[data-p="mnemonic"]>div:first-child{height:480px!important}
 #work a[data-p="baidu"]>div:first-child,#work a[data-p="petkeley"]>div:first-child{height:360px!important}
 #work a[data-p="harris"]>div:nth-child(2)>span:first-child{font-size:30px!important}
 #work a[data-p="baidu"]>div:nth-child(2)>span:first-child{font-size:26px!important}
@@ -712,7 +710,7 @@ function hudAway(){const left=document.documentElement.scrollHeight-(scrollY+inn
 addEventListener('scroll',hudAway,{passive:true});hudAway();
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse')vp.classList.add('live')});
 document.addEventListener('pointerleave',()=>vp.classList.remove('live'));
-(function(){const fit=()=>{const h=document.querySelector('#work a[data-p="harris"]>div:first-child'),w=document.querySelector('#work');if(h&&w)w.style.setProperty('--hh',Math.round(h.getBoundingClientRect().height)+'px')};fit();addEventListener('resize',fit);if(window.ResizeObserver){const h=document.querySelector('#work a[data-p="harris"]>div:first-child');if(h)new ResizeObserver(fit).observe(h)}})();document.querySelectorAll('.cvh').forEach(v=>{const a=v.closest('a');a.addEventListener('pointerenter',()=>{v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})});a.addEventListener('pointerleave',()=>v.pause())});
+document.querySelectorAll('.cvh').forEach(v=>{const a=v.closest('a');a.addEventListener('pointerenter',()=>{v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})});a.addEventListener('pointerleave',()=>v.pause())});
 document.querySelectorAll('video.hp').forEach(v=>{const a=v.closest('a');a.addEventListener('pointerenter',()=>{v.currentTime=0;const p=v.play();if(p)p.catch(()=>{})});a.addEventListener('pointerleave',()=>{v.pause();if(v.duration)v.currentTime=v.duration-0.05})});
 const vpt=vp.querySelector('.vpt'),vpd=vp.querySelector('.vpd');function destOf(a){if(a.dataset.dest)return a.dataset.dest;try{const h=new URL(a.href).hostname.replace(/^www\./,'');if(h==='xinyuliu-design.com')return 'Case study';return h.charAt(0).toUpperCase()+h.slice(1)}catch(e){return ''}}
 document.querySelectorAll('#work a, #craft a').forEach(a=>a.addEventListener('pointerenter',()=>{vpt.textContent=a.dataset.vp||'View Project';vp.classList.toggle('soon',!!a.dataset.vp)}));
