@@ -775,4 +775,10 @@ const la=40.71*DD,lo=-74*DD,cc=Math.cos(la),x=cc*Math.sin(lo-G.lon0),y0=Math.sin
 #ehl{background:radial-gradient(circle closest-side,rgba(110,150,255,0) 55%,rgba(130,165,255,.2) 62.5%,rgba(100,140,255,.06) 75%,rgba(80,120,255,0) 100%)!important}</style>
 <canvas id="amb" aria-hidden="true" style="position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.45"></canvas>
 <script>(function(){var cv=document.getElementById('amb'),cx=cv.getContext('2d'),S=[];function rs(){var d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;cx.setTransform(d,0,0,d,0,0);S=Array.from({length:Math.round(innerWidth*innerHeight/11000)},function(){return{x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*.8+.2,p:Math.random()*6.28,s:.4+Math.random(),z:.2+Math.random()*.8}})}rs();addEventListener('resize',rs);(function f(t){cx.clearRect(0,0,innerWidth,innerHeight);var sy=scrollY;for(var i=0;i<S.length;i++){var s=S[i],y=((s.y-sy*s.z*.08)%innerHeight+innerHeight)%innerHeight,a=.2+.4*(.5+.5*Math.sin(t/1000*s.s+s.p));cx.fillStyle='rgba(222,224,230,'+a+')';cx.beginPath();cx.arc(s.x,y,s.r,0,6.283);cx.fill()}requestAnimationFrame(f)})(0)})();</script>
+<style id="hud-mono">/* bottom nav: same black and white language as the intro loader */
+.hud .prog{background:linear-gradient(90deg,#2a2a2a,#8a8a8a 55%,#c8c8c8)!important;box-shadow:none!important}
+.hud .prog>span{background:#ececec!important;box-shadow:0 0 8px rgba(255,255,255,.28)!important}
+.hud .prog~*,.hud div[style*="background: #2a2a2a"]{background:#1d1d1d!important}
+.stop:hover span{color:#fff!important}.stop:hover::before{background:#e6e6e6!important}
+.hud div[style*="background: #2a2a2a"]{height:3px!important;border-radius:999px}.hud .prog{top:0!important;height:3px!important;border-radius:999px}.hud .prog>span{width:7px!important;height:7px!important;top:-2px!important;right:-3.5px!important}</style>
 </body></html>
