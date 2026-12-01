@@ -789,4 +789,5 @@ const la=40.71*DD,lo=-74*DD,cc=Math.cos(la),x=cc*Math.sin(lo-G.lon0),y0=Math.sin
 #vp.link:not(.on){width:34px!important;height:34px!important;background-size:34px 34px!important}
 #vp:not(.on) .tick{display:none!important}</style>
 <script>(function(){var l=null;function f(){var n=innerHeight+scrollY>document.documentElement.scrollHeight-130,p=document.querySelector('nav.pill.links'),r=p&&p.getBoundingClientRect(),k=n+'|'+(r?[Math.round(r.left),Math.round(r.top),Math.round(r.height)].join(','):'');if(k!==l){l=k;try{window.top.postMessage({atmLift:n,atmPill:r?[r.left,r.top,r.height]:null},'*')}catch(e){}}}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setInterval(f,800)})();</script>
+<script src="steps.js?v=1" defer></script>
 </body></html>
