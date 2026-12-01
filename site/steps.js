@@ -37,7 +37,7 @@
       for (var k = 0; k < 9000; k++) { var u2 = R(), v2 = R(), q = P(u2, v2), sz = (.4 + R() * 1.2) * q.s, l = R() > .5; b.fillStyle = l ? 'rgba(235,238,245,' + (.04 + R() * .08) + ')' : 'rgba(0,0,0,' + (.08 + R() * .14) + ')'; b.fillRect(q.x, q.y, sz, sz * .6) }
       b.restore();
       b.strokeStyle = 'rgba(220,228,245,.28)'; b.lineWidth = 1; b.beginPath(); for (var x2 = 0; x2 <= W; x2 += 8) { x2 ? b.lineTo(x2, hzY(x2)) : b.moveTo(0, hzY(0)) } b.stroke();
-      var hg = b.createLinearGradient(0, H * hz - 30, 0, H * hz + 10); hg.addColorStop(0, 'rgba(200,210,235,0)'); hg.addColorStop(1, 'rgba(200,210,235,.07)'); b.fillStyle = hg; b.fillRect(0, H * hz - 30, W, 40);
+      var hg = b.createLinearGradient(0, H * hz - 30, 0, H * hz + 10); hg.addColorStop(0, 'rgba(200,210,235,0)'); hg.addColorStop(1, 'rgba(200,210,235,.03)'); b.fillStyle = hg; b.fillRect(0, H * hz - 30, W, 40);
     }
     function stepPos(i, newest) {
       var k = newest - i, v = .9 - .86 * (1 - Math.exp(-k / 30)), side = i % 2 ? 1 : -1;
@@ -45,14 +45,14 @@
       return { u: u, v: v }
     }
     function boot(x, y, s, a, al, glow) {
-      ctx.save(); ctx.translate(x, y); ctx.scale(1, .5); ctx.rotate(a); ctx.scale(s, s);
+      ctx.save(); ctx.translate(x, y); ctx.scale(1, .62); ctx.rotate(a); ctx.scale(s, s);
       var L = 12, Wd = 4.8;
-      ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-Wd, -L, Wd * 2, L * 2, Wd) : ctx.rect(-Wd, -L, Wd * 2, L * 2);
-      ctx.fillStyle = 'rgba(6,6,8,' + (.6 * al) + ')'; ctx.fill();
+      function sole() { ctx.beginPath(); ctx.moveTo(0, -L); ctx.bezierCurveTo(Wd * 1.2, -L, Wd * 1.1, -L * .15, Wd * .8, L * .4); ctx.bezierCurveTo(Wd * .75, L, -Wd * .75, L, -Wd * .8, L * .4); ctx.bezierCurveTo(-Wd * 1.1, -L * .15, -Wd * 1.2, -L, 0, -L); ctx.closePath() }
+      sole(); ctx.fillStyle = 'rgba(6,6,8,' + (.6 * al) + ')'; ctx.fill();
       ctx.lineWidth = 1.1 / s; ctx.strokeStyle = 'rgba(235,238,245,' + (.24 * al) + ')'; ctx.stroke();
       ctx.strokeStyle = 'rgba(205,210,222,' + (.2 * al) + ')'; ctx.lineWidth = .9 / s;
       for (var t = -L + 3; t < L - 2; t += 3.1) { ctx.beginPath(); ctx.moveTo(-Wd + 1.4, t); ctx.lineTo(Wd - 1.4, t); ctx.stroke() }
-      if (glow) { ctx.shadowColor = 'rgba(210,225,255,.95)'; ctx.shadowBlur = 14; ctx.lineWidth = 1.6 / s; ctx.strokeStyle = 'rgba(245,248,255,' + glow + ')'; ctx.beginPath(); ctx.roundRect ? ctx.roundRect(-Wd, -L, Wd * 2, L * 2, Wd) : ctx.rect(-Wd, -L, Wd * 2, L * 2); ctx.stroke() }
+      if (glow) { ctx.shadowColor = 'rgba(210,225,255,.95)'; ctx.shadowBlur = 14; ctx.lineWidth = 1.6 / s; ctx.strokeStyle = 'rgba(245,248,255,' + glow + ')'; sole(); ctx.stroke() }
       ctx.restore();
     }
     var api = {
@@ -64,7 +64,7 @@
         for (var i = from; i <= newest; i++) {
           var isMe = i === me; if (isMe && api.stamp === 0) continue;
           var q = stepPos(i, newest), p = P(q.u, q.v), q2 = stepPos(i + 2, newest), p2 = P(q2.u, q2.v);
-          var a = Math.atan2(p2.x - p.x, -(p2.y - p.y) * 2), al = .3 + .7 * q.v, sc = p.s, glow = 0;
+          var a = Math.atan2(p2.x - p.x, -(p2.y - p.y) / .62), al = .3 + .7 * q.v, sc = p.s, glow = 0;
           if (isMe) { var e = Math.min(1, api.stamp); sc *= 1 + .7 * (1 - e) * (1 - e); al *= e; glow = .55 + .3 * Math.sin(now / 520) }
           boot(p.x, p.y, sc * 1.75, a, al, glow); api.pts.push({ x: p.x, y: p.y, n: i, me: isMe });
         }
