@@ -140,10 +140,11 @@ body.torn .hint{opacity:0}
 .ld .trail .fp.on{opacity:var(--o,.8);transform:translateY(var(--y)) rotate(var(--a)) scale(1);filter:none}
 .ld .trail .fp.r{--y:9px;--a:97deg}.ld .trail .fp.l{--y:-9px;--a:83deg}
 .ld .trail .ph{display:block;position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-84.7px 0 0 -82.8px;background:url(https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~large.jpg) 0 0/100% 100%;transform-origin:64.7% 66.2%;transform:rotate(34.5deg);filter:grayscale(1) contrast(1.55) brightness(.62)}
-/* caption matches the homepage footer line: Inter Display in soft silver, Instrument Serif italic accents at 1.12em with the highlight glow */
-.ld .pc{font:400 20px/1.4 'Inter',sans-serif;font-variation-settings:'opsz' 32;letter-spacing:0;color:#d2d6dd;white-space:nowrap;text-shadow:0 0 1px rgba(255,255,255,.35),0 0 14px rgba(220,228,255,.28),0 0 32px rgba(200,212,255,.12)}
+/* caption matches the homepage hero: light grey Inter 300, key words white Inter 400 with the hero glow, serif italic only as one accent */
+.ld .pc{font:300 20px/1.3 Inter,sans-serif;letter-spacing:-.02em;color:#7a7a7a;white-space:nowrap;text-shadow:none}
 .ld .pc em{font-style:normal;color:inherit}
-.ld .pc #pc,.ld .pc #me,.ld .pc .msg i{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.12em;letter-spacing:-.005em;color:#fff;margin:0;text-shadow:0 0 1px rgba(255,255,255,.7),0 0 22px rgba(225,232,255,.3)}
+.ld .pc #pc,.ld .pc #me{display:inline-block;font-family:Inter,sans-serif;font-style:normal;font-weight:400;font-size:1em;letter-spacing:-.02em;color:#eef1f7;margin:0;text-shadow:0 0 1px rgba(255,255,255,.7),0 0 22px rgba(225,232,255,.32);filter:blur(.4px)}
+.ld .pc .msg i{display:inline-block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.01em;line-height:1;color:#eef1f7;text-shadow:0 0 1px rgba(255,255,255,.7),0 0 22px rgba(225,232,255,.32);filter:blur(.4px)}
 @media (max-width:760px){.ld .pc{font-size:17px}}
 .ld .pc .msg{display:none}
 body.landed .ld .pc .cnt{display:none}
