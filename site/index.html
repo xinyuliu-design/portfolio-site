@@ -132,14 +132,14 @@ body.torn .hint{opacity:0}
 @media (max-width:760px){:root{--w:84vw}.frame{aspect-ratio:1.45/1;top:40%;padding:6px}.ld{top:calc(40% + 31vw + 6vh)}#scene{transform-origin:50% 40%}.room:before,.room:after{display:none}.ld .nm,.ld .pc{font-size:14px}.ld .nm i{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
 
-/* one small step: the loading bar is a trail of bootprints walking toward boarding */
-.ld .ln{background:none;height:22px;margin:-9px 0}
+/* one small step: the loading bar is a trail of real Apollo 11 bootprints (NASA AS11-40-5878, public domain) */
+.ld .ln{background:none;height:40px;margin:-18px 0 -10px}
 .ld .ln b{display:none}
 .ld .trail{position:absolute;inset:0}
-.ld .trail svg{position:absolute;top:50%;width:9px;height:22px;margin:-11px 0 0 -4.5px;overflow:visible;color:#d9dde5;opacity:0;transform:translateY(var(--y)) rotate(var(--a,90deg)) scale(1.25);filter:blur(1.5px);transition:opacity .45s ease,transform .35s cubic-bezier(.3,1.4,.5,1),filter .4s ease}
-.ld .trail svg.on{opacity:var(--o,.75);transform:translateY(var(--y)) rotate(var(--a,90deg)) scale(1);filter:none}
-.ld .trail svg.r{--y:5px;--a:96deg}.ld .trail svg.l{--y:-5px;--a:84deg}
-.ld .trail svg.l use{transform:scaleX(-1);transform-origin:30px 76px}
+.ld .trail .fp{position:absolute;top:50%;width:27px;height:58px;margin:-29px 0 0 -13.5px;overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 58%,transparent);mask-image:radial-gradient(closest-side,#000 58%,transparent);opacity:0;transform:translateY(var(--y)) rotate(var(--a)) scale(1.18);filter:blur(2px);transition:opacity .5s ease,transform .4s cubic-bezier(.3,1.3,.5,1),filter .4s ease}
+.ld .trail .fp.on{opacity:var(--o,.8);transform:translateY(var(--y)) rotate(var(--a)) scale(1);filter:none}
+.ld .trail .fp.r{--y:9px;--a:97deg}.ld .trail .fp.l{--y:-9px;--a:83deg}
+.ld .trail .ph{display:block;position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-84.7px 0 0 -82.8px;background:url(https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~large.jpg) 0 0/100% 100%;transform-origin:64.7% 66.2%;transform:rotate(34.5deg);filter:grayscale(1) contrast(1.55) brightness(.62)}
 .ld .pc .msg{display:none}
 body.landed .ld .pc .cnt{display:none}
 body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
@@ -189,13 +189,13 @@ body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
 </div>
 <div class="ld" role="status" aria-live="polite">
   <div class="top"><span class="nm"><i>Retro-futurism</i>Navigator</span><span class="pc"><span class="cnt"><span id="pc">0</span><em> on board</em></span><span class="msg">You’re <span id="me">#0</span><em> · One small step</em></span></span></div>
-  <div class="ln"><b id="bar"></b><i id="dot"></i><div class="trail" id="trail" aria-hidden="true"></div></div><svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="soleC"><path d="M30 4C47 4 56 18 56 40C56 60 50 74 46 88C43 100 46 120 45 134C44 145 37 148 30 148C23 148 16 145 15 134C14 120 17 100 14 88C10 74 4 60 4 40C4 18 13 4 30 4Z"/></clipPath><g id="boot"><path d="M30 4C47 4 56 18 56 40C56 60 50 74 46 88C43 100 46 120 45 134C44 145 37 148 30 148C23 148 16 145 15 134C14 120 17 100 14 88C10 74 4 60 4 40C4 18 13 4 30 4Z" fill="none" stroke="currentColor" stroke-width="5"/><g clip-path="url(#soleC)" fill="currentColor" opacity=".55"><rect x="0" y="12" width="60" height="5"/><rect x="0" y="22" width="60" height="5"/><rect x="0" y="32" width="60" height="5"/><rect x="0" y="42" width="60" height="5"/><rect x="0" y="52" width="60" height="5"/><rect x="0" y="62" width="60" height="5"/><rect x="0" y="72" width="60" height="5"/><rect x="0" y="82" width="60" height="5"/><rect x="0" y="92" width="60" height="5"/><rect x="0" y="102" width="60" height="5"/><rect x="0" y="112" width="60" height="5"/><rect x="0" y="122" width="60" height="5"/><rect x="0" y="132" width="60" height="5"/><rect x="0" y="142" width="60" height="5"/></g></g></defs></svg>
+  <div class="ln"><b id="bar"></b><i id="dot"></i><div class="trail" id="trail" aria-hidden="true"></div></div>
 </div>
 <script>
 (function(){
 /* demo number only: the real site reads and increments a counter on Netlify */
 var home=document.getElementById('home'),N=0,TOT=0,go=false,pc=document.getElementById('pc'),bar=document.getElementById('bar'),dot=document.getElementById('dot');
-var TR=document.getElementById('trail'),TS=[];(function(){var n=11;for(var q=0;q<n;q++){var v=document.createElementNS('http://www.w3.org/2000/svg','svg');v.setAttribute('viewBox','0 0 60 152');v.setAttribute('class',q%2?'r':'l');v.style.left=(q/(n-1)*100)+'%';v.style.setProperty('--o',(.35+.55*q/(n-1)).toFixed(2));var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#boot');v.appendChild(u);TR.appendChild(v);TS.push(v)}})();
+var TR=document.getElementById('trail'),TS=[];(function(){var n=7;for(var q=0;q<n;q++){var v=document.createElement('span');v.className='fp '+(q%2?'r':'l');v.style.left=(q/(n-1)*100)+'%';v.style.setProperty('--o',(.4+.5*q/(n-1)).toFixed(2));v.innerHTML='<span class="ph"></span>';TR.appendChild(v);TS.push(v)}})();
 function run(){if(window.CAB)CAB.start();var t0=performance.now(),D=1900;
   (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);if(TOT)pc.textContent=Math.round(TOT*e).toLocaleString('en-US');bar.style.transform='scaleX('+e+')';dot.style.left=(e*100)+'%';for(var q=0;q<TS.length;q++)if(e>=q/(TS.length-1)-.001)TS[q].classList.add('on');if(window.CAB&&CAB.mix){var m=Math.max(0,Math.min(1,(e-.15)/.45)),s=Math.max(0,Math.min(1,(e-.4)/.6));CAB.mix(m*m*(3-2*m));CAB.sun(s*s*(3-2*s))}
     if(k<1&&!go)requestAnimationFrame(f);else if(!go)land()})(t0)}
