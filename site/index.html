@@ -132,20 +132,15 @@ body.torn .hint{opacity:0}
 @media (max-width:760px){:root{--w:84vw}.frame{aspect-ratio:1.45/1;top:40%;padding:6px}.ld{top:calc(40% + 31vw + 6vh)}#scene{transform-origin:50% 40%}.room:before,.room:after{display:none}.ld .nm,.ld .pc{font-size:14px}.ld .nm i{font-size:17px}}
 @media (prefers-reduced-motion:reduce){.grain{animation:none}}
 
-/* one small step: the window drops onto the lunar surface before boarding */
-.win .lunar{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity 1.1s ease;perspective:520px;pointer-events:none;z-index:1}
-.win .lunar .gnd{position:absolute;left:-45%;right:-45%;bottom:0;height:100%;background:#2a2a2a url(https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~large.jpg) 56% 64%/70% auto repeat;transform-origin:50% 100%;transform:translateX(-9%) rotateX(50deg) translateY(34%);transition:transform 2.2s cubic-bezier(.2,.7,.2,1);filter:grayscale(1) contrast(1.08) brightness(.92);-webkit-mask-image:linear-gradient(to top,#000 86%,transparent 100%);mask-image:linear-gradient(to top,#000 86%,transparent 100%)}
-.win .lunar .rim{position:absolute;left:0;right:0;top:36%;height:30%;background:radial-gradient(60% 100% at 50% 100%,rgba(190,200,225,.10),transparent 70%)}
-.win .lunar .dust{position:absolute;left:54%;top:70%;width:1px;height:1px}
-.win .lunar .dust i{position:absolute;width:6px;height:3px;border-radius:50%;background:rgba(220,222,228,.5);opacity:0}
-body.landed .win .lunar .dust i{animation:stDust 1.3s ease-out forwards}
+/* one small step: a real Apollo 11 bootprint pressed into the cabin floor, outside the window */
+.step{position:fixed;z-index:1;left:50%;top:calc(42% + (var(--w) + 16px)/2.75/2 + 6vh);width:min(640px,70vw);aspect-ratio:1.6/1;transform:translateX(-50%);pointer-events:none;perspective:700px}
+.step i{position:absolute;inset:0;background:url(https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~large.jpg) 64% 60%/190% auto no-repeat;filter:grayscale(1) contrast(1.35) brightness(.55) blur(6px);mix-blend-mode:screen;-webkit-mask-image:radial-gradient(34% 40% at 54% 52%,#000 10%,transparent 78%);mask-image:radial-gradient(34% 40% at 54% 52%,#000 10%,transparent 78%);transform:rotateX(62deg) rotateZ(-8deg) scale(1.08);transform-origin:50% 30%;opacity:0;transition:opacity 1.4s ease,filter 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+body.landed .step i{opacity:.75;filter:grayscale(1) contrast(1.35) brightness(.55) blur(0);transform:rotateX(62deg) rotateZ(-8deg) scale(1)}
+body.go .step{opacity:0;transition:opacity .6s}
+.step .dust{position:absolute;left:54%;top:46%;width:1px;height:1px}
+.step .dust b{position:absolute;width:6px;height:3px;border-radius:50%;background:rgba(220,222,228,.45);opacity:0}
+body.landed .step .dust b{animation:stDust 1.3s ease-out forwards}
 @keyframes stDust{0%{opacity:.7;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(2.4)}}
-.win .lunar .halo{display:none;position:absolute;left:var(--px,52%);top:var(--py,70%);width:120px;height:44px;margin:-22px 0 0 -60px;border-radius:50%;border:1px solid rgba(225,232,255,.0);box-shadow:0 0 0 rgba(200,215,255,0);transition:all 1.2s ease .2s}
-body.landed .win .lunar .halo{border-color:rgba(225,232,255,.55);box-shadow:0 0 26px 2px rgba(190,210,255,.28),inset 0 0 18px rgba(190,210,255,.18)}
-body.land .win .lunar{opacity:1}
-body.land .win .lunar .gnd{transform:translateX(-9%) rotateX(50deg) translateY(0)}
-.win canvas#e3{transition:opacity 1.8s ease,transform 2.2s cubic-bezier(.2,.7,.2,1)}
-body.land .win canvas#e3{transform:translateY(-26%)}
 .ld .pc .msg{display:none}
 body.landed .ld .pc .cnt{display:none}
 body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
@@ -159,7 +154,8 @@ body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
 <div class="grain" aria-hidden="true"></div>
 <div id="scene">
   <div class="room"></div>
-  <svg class="deck" id="deck" aria-hidden="true"></svg><div class="frame"><div class="win"><canvas id="e3"></canvas><div class="lunar" aria-hidden="true"><div class="gnd"></div><div class="rim"></div><div class="halo"></div><div class="dust"></div></div><div class="glass"></div></div></div>
+  <svg class="deck" id="deck" aria-hidden="true"></svg><div class="frame"><div class="win"><canvas id="e3"></canvas><div class="glass"></div></div></div>
+  <div class="step" aria-hidden="true"><i></i><div class="dust"></div></div>
 </div>
 <div class="stage" id="stage">
   <div class="tk" id="tk">
@@ -207,8 +203,8 @@ function run(){if(window.CAB)CAB.start();var t0=performance.now(),D=1900;
 var LIMG=new Image();LIMG.src='https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~large.jpg';
 function land(){if(go)return;if(!LIMG.complete||!LIMG.naturalWidth||matchMedia('(prefers-reduced-motion: reduce)').matches){setTimeout(enter,700);return}
   var me=document.getElementById('me');if(me)me.textContent='#'+(N||TOT||1).toLocaleString('en-US');
-  var du=document.querySelector('.win .lunar .dust');if(du&&!du.children.length){for(var q=0;q<18;q++){var i=document.createElement('i'),a=Math.random()*6.283,r=30+Math.random()*60;i.style.setProperty('--dx',(Math.cos(a)*r)+'px');i.style.setProperty('--dy',(Math.sin(a)*r*.35-8)+'px');i.style.animationDelay=(Math.random()*.15)+'s';du.appendChild(i)}}
-  document.body.classList.add('land');setTimeout(function(){if(!go)document.body.classList.add('landed')},1500);setTimeout(enter,3600)}
+  var du=document.querySelector('.step .dust');if(du&&!du.children.length){for(var q=0;q<18;q++){var i=document.createElement('b'),a=Math.random()*6.283,r=30+Math.random()*60;i.style.setProperty('--dx',(Math.cos(a)*r)+'px');i.style.setProperty('--dy',(Math.sin(a)*r*.35-8)+'px');i.style.animationDelay=(Math.random()*.15)+'s';du.appendChild(i)}}
+  document.body.classList.add('land','landed');setTimeout(enter,2600)}
 function enter(){if(go)return;go=true;try{sessionStorage.setItem('blx-boarded','1')}catch(e){}if(window.CAB&&CAB.mix){CAB.mix(1);CAB.sun(1)}if(TOT)pc.textContent=TOT.toLocaleString('en-US');bar.style.transform='scaleX(1)';dot.style.left='100%';document.body.classList.add('go');setTimeout(function(){home.classList.add('on')},700);setTimeout(function(){document.getElementById('scene').remove();document.querySelector('.ld').remove();document.querySelector('.grain').remove()},2400)}
 
 
