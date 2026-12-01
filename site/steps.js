@@ -20,7 +20,8 @@
   function rng(seed) { var s = seed >>> 0 || 1; return function () { s ^= s << 13; s ^= s >>> 17; s ^= s << 5; return ((s >>> 0) % 100000) / 100000 } }
 
   /* ---------- lunar ground renderer ---------- */
-  function Ground(cv, hz) {
+  function Ground(cv, hz, near) {
+    near = near || .9;
     var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, bg = document.createElement('canvas'), last = 0, me = ME;
     function P(u, v) { var hy = H * hz, y = hy + (H - hy) * Math.pow(v, 1.6), s = .22 + 1.05 * v, x = W / 2 + (u - .5) * W * (.45 + 1.05 * v); return { x: x, y: y, s: s } }
     function hzY(x) { var t = x / W - .5; return H * hz + t * t * H * .22 }
@@ -40,7 +41,7 @@
       var hg = b.createLinearGradient(0, H * hz - 30, 0, H * hz + 10); hg.addColorStop(0, 'rgba(200,210,235,0)'); hg.addColorStop(1, 'rgba(200,210,235,.03)'); b.fillStyle = hg; b.fillRect(0, H * hz - 30, W, 40);
     }
     function stepPos(i, newest) {
-      var k = newest - i, v = .9 - .86 * (1 - Math.exp(-k / 30)), side = i % 2 ? 1 : -1;
+      var k = newest - i, v = near - (near - .04) * (1 - Math.exp(-k / 30)), side = i % 2 ? 1 : -1;
       var u = .5 + .16 * Math.sin(k * .12) + .06 * Math.sin(k * .043 + .4) - .06 * Math.sin(.4) + side * .016 * (1.3 - v);
       return { u: u, v: v }
     }
@@ -120,7 +121,7 @@
     var foot = document.getElementById('contact'), gw = foot && foot.querySelector('.gwrap'); if (!foot) return;
     var F = document.createElement('div'); F.id = 'st-foot'; F.innerHTML = '<canvas></canvas><div class="cap"><b>' + N + '</b> travelers have walked here. <b>Yours</b> is the glowing one.</div><div class="st-lbl"></div>';
     gw && gw.nextSibling ? foot.insertBefore(F, gw.nextSibling) : foot.appendChild(F);
-    var g = Ground(F.querySelector('canvas'), .22), lbl = F.querySelector('.st-lbl'), vis = false, raf = 0, hover = null;
+    var g = Ground(F.querySelector('canvas'), .22, .74), lbl = F.querySelector('.st-lbl'), vis = false, raf = 0, hover = null;
     g.size(); addEventListener('resize', g.size);
     new IntersectionObserver(function (es) { vis = es[0].isIntersecting;
       if (vis && g.stamp === 0 && es[0].intersectionRatio > .6) { setTimeout(function () { g.stamp = .001; g.puff(); F.classList.add('on') }, 500) }
