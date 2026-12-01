@@ -140,6 +140,11 @@ body.torn .hint{opacity:0}
 .ld .trail .fp.on{opacity:var(--o,.8);transform:translateY(var(--y)) rotate(var(--a)) scale(1);filter:none}
 .ld .trail .fp.r{--y:9px;--a:97deg}.ld .trail .fp.l{--y:-9px;--a:83deg}
 .ld .trail .ph{display:block;position:absolute;left:50%;top:50%;width:128px;height:128px;margin:-84.7px 0 0 -82.8px;background:url(https://images-assets.nasa.gov/image/as11-40-5878/as11-40-5878~large.jpg) 0 0/100% 100%;transform-origin:64.7% 66.2%;transform:rotate(34.5deg);filter:grayscale(1) contrast(1.55) brightness(.62)}
+/* caption in the homepage voice: italic serif + Inter, soft glow */
+.ld .pc{font:400 14px/1.2 Inter,sans-serif;letter-spacing:-.005em;color:#e9e9e9;text-shadow:0 0 18px rgba(255,255,255,.18)}
+.ld .pc #pc,.ld .pc #me{font:italic 400 21px/1 'Instrument Serif',serif;letter-spacing:0;color:#f4f4f4;margin-right:3px;text-shadow:0 0 14px rgba(255,255,255,.35)}
+.ld .pc em{font-style:normal;color:#8a8a8a}
+.ld .pc .msg em i{font:italic 400 18px/1 'Instrument Serif',serif;color:#d8d8d8}
 .ld .pc .msg{display:none}
 body.landed .ld .pc .cnt{display:none}
 body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
@@ -188,7 +193,7 @@ body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
   <div class="hint" id="hint">Tear the stub to <b>board</b></div>
 </div>
 <div class="ld" role="status" aria-live="polite">
-  <div class="top"><span class="nm"><i>Retro-futurism</i>Navigator</span><span class="pc"><span class="cnt"><span id="pc">0</span><em> on board</em></span><span class="msg">You’re <span id="me">#0</span><em> · One small step</em></span></span></div>
+  <div class="top"><span class="nm"><i>Retro-futurism</i>Navigator</span><span class="pc"><span class="cnt"><span id="pc">0</span><em> on board</em></span><span class="msg"><em>You’re </em><span id="me">#0</span><em> · <i>one small step</i></em></span></span></div>
   <div class="ln"><b id="bar"></b><i id="dot"></i><div class="trail" id="trail" aria-hidden="true"></div></div>
 </div>
 <script>
