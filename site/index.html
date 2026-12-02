@@ -162,7 +162,7 @@ body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
 <style id="crosshair">html,body,#scene,.win{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cg%20stroke%3D%22%23f4f4f4%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M13%203v5M13%2018v5M3%2013h5M18%2013h5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%221.5%22%20fill%3D%22%23f4f4f4%22/%3E%3C/svg%3E") 13 13,crosshair}</style>
 </head>
 <body class="tix">
-<script>try{if(sessionStorage.getItem('blx-boarded')==='1')document.body.className='skip'}catch(e){}</script>
+<script>function atmShow(){try{window.top.postMessage({atmShow:1},'*')}catch(e){}}try{if(sessionStorage.getItem('blx-boarded')==='1'){document.body.className='skip';atmShow();addEventListener('load',atmShow)}}catch(e){}</script>
 <iframe id="home" src="home.html?v=9" title="Brittany Liu, product designer and creative technologist" allow="autoplay; fullscreen"></iframe>
 <div class="grain" aria-hidden="true"></div>
 <div id="scene">
@@ -215,7 +215,7 @@ function run(){if(window.CAB)CAB.start();var t0=performance.now(),D=1900;
   (function f(t){var k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);if(TOT)pc.textContent=Math.round(TOT*e).toLocaleString('en-US');bar.style.transform='scaleX('+e+')';dot.style.left=(e*100)+'%';for(var q=0;q<TS.length;q++)if(e>=q/(TS.length-1)-.001&&!TS[q].classList.contains('on')){TS[q].classList.add('on');if(q===TS.length-1)puff(TS[q])}if(window.CAB&&CAB.mix){var m=Math.max(0,Math.min(1,(e-.15)/.45)),s=Math.max(0,Math.min(1,(e-.4)/.6));CAB.mix(m*m*(3-2*m));CAB.sun(s*s*(3-2*s))}
     if(k<1&&!go)requestAnimationFrame(f);else if(!go)land()})(t0)}
 function land(){if(go)return;var me=document.getElementById('me');if(me)me.textContent='#'+(N||TOT||1).toLocaleString('en-US');document.body.classList.add('landed');setTimeout(enter,1500)}
-function enter(){if(go)return;go=true;try{sessionStorage.setItem('blx-boarded','1')}catch(e){}if(window.CAB&&CAB.mix){CAB.mix(1);CAB.sun(1)}if(TOT)pc.textContent=TOT.toLocaleString('en-US');bar.style.transform='scaleX(1)';dot.style.left='100%';TS.forEach(function(v){v.classList.add('on')});document.body.classList.add('go');setTimeout(function(){home.classList.add('on')},700);setTimeout(function(){document.getElementById('scene').remove();document.querySelector('.ld').remove();document.querySelector('.grain').remove()},2400)}
+function enter(){if(go)return;go=true;try{sessionStorage.setItem('blx-boarded','1')}catch(e){}if(window.CAB&&CAB.mix){CAB.mix(1);CAB.sun(1)}if(TOT)pc.textContent=TOT.toLocaleString('en-US');bar.style.transform='scaleX(1)';dot.style.left='100%';TS.forEach(function(v){v.classList.add('on')});document.body.classList.add('go');setTimeout(function(){home.classList.add('on');atmShow()},700);setTimeout(function(){document.getElementById('scene').remove();document.querySelector('.ld').remove();document.querySelector('.grain').remove()},2400)}
 
 
 /* cabin lines and foreground silhouettes, placed around the window like the reference */
