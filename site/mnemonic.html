@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mnemonic Mixology · Brittany Liu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e11;--ink:#eef1f7;--mid:#a4a7ad;--dim:#6f7278;--line:rgba(255,255,255,.09);--glow:0 0 1px rgba(255,255,255,.7),0 0 22px rgba(225,232,255,.32)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--mid);-webkit-font-smoothing:antialiased}
+body{font:300 18px/1.65 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+a{color:inherit}
+.w{max-width:1120px;margin:0 auto;padding:0 32px}
+.nw{max-width:720px}
+em,.s{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:1.1em;letter-spacing:-.005em;color:var(--ink);text-shadow:var(--glow)}
+b,strong{font-weight:400;color:var(--ink);text-shadow:var(--glow)}
+.back{position:fixed;top:16px;left:20px;z-index:9;font-size:13px;color:var(--mid);text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(20,21,26,.42);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.back:hover{color:var(--ink)}
+
+/* hero */
+.hero{padding:150px 0 40px}
+.kick{font-size:13px;letter-spacing:.02em;color:var(--dim);margin-bottom:22px}
+h1{font:300 clamp(44px,6.4vw,92px)/1.02 Inter,sans-serif;letter-spacing:-.045em;color:var(--ink)}
+h1 em{font-size:1.06em}
+.lede{margin-top:26px;font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--mid);max-width:760px}
+.cover{margin-top:56px;border-radius:18px;overflow:hidden;aspect-ratio:16/8;background:#15161a}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* info block */
+.info{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;padding:34px 0 30px;border-bottom:1px solid var(--line)}
+.info dt{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.info dd{font-size:15px;line-height:1.5;color:var(--ink)}
+.info dd span{display:block;color:var(--mid)}
+.mine{padding:34px 0 0;display:grid;grid-template-columns:200px 1fr;gap:28px}
+.mine h4{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);font-weight:400;padding-top:4px}
+.mine ul{list-style:none;display:grid;gap:10px}
+.mine li{font-size:17px;color:var(--ink);padding-left:20px;position:relative}
+.mine li:before{content:"";position:absolute;left:0;top:.7em;width:8px;height:1px;background:var(--dim)}
+
+/* sections */
+section{padding:130px 0 0}
+.num{font-size:13px;color:var(--dim);letter-spacing:.02em;margin-bottom:18px}
+h2{font:300 clamp(32px,3.6vw,52px)/1.1 Inter,sans-serif;letter-spacing:-.035em;color:var(--ink);max-width:900px}
+h2 em{font-size:1.08em}
+.p{margin-top:24px;max-width:680px}
+.p p+p{margin-top:16px}
+
+/* slots for deck images */
+.fig{margin-top:56px}
+.slot{position:relative;border-radius:16px;overflow:hidden;background:#15161a;box-shadow:inset 0 0 0 1px var(--line);aspect-ratio:16/9;display:flex;align-items:center;justify-content:center}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+.slot .ph{font-size:13px;color:var(--dim);text-align:center;padding:20px;line-height:1.5}
+.cap{margin-top:12px;font-size:13px;color:var(--dim)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+
+/* personas */
+.ppl{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border-radius:16px;padding:30px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px var(--line)}
+.card .tag{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.card h3{font:400 30px/1.1 'Instrument Serif',serif;font-style:italic;color:var(--ink);text-shadow:var(--glow);margin:10px 0 14px}
+.card q{display:block;font-size:20px;line-height:1.4;color:var(--ink);quotes:none;margin-bottom:14px}
+.card p{font-size:15px;line-height:1.6}
+
+/* beats */
+.beats{margin-top:64px;display:grid;gap:90px}
+.beat{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;align-items:center}
+.beat:nth-child(even) .bt{order:2}
+.beat .n{font:400 46px/1 'Instrument Serif',serif;font-style:italic;color:var(--ink);text-shadow:var(--glow)}
+.beat h3{font:400 24px/1.25 Inter,sans-serif;letter-spacing:-.02em;color:var(--ink);margin:14px 0 10px}
+.beat p{font-size:16px}
+.beat .dec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.beat .dec span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
+
+/* system */
+.sys{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.sys div{border-radius:14px;padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
+.sys div b{display:block;font-size:17px;margin-bottom:6px}
+.sys div small{display:block;margin-top:10px;font-size:12px;color:var(--dim)}
+
+/* learnings */
+.learn{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.learn div{padding-top:18px;border-top:1px solid var(--line);font-size:16px}
+.learn div b{display:block;font-size:19px;margin-bottom:8px}
+
+/* credits */
+.credits{margin:140px 0 0;padding:40px 0 120px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:28px}
+.credits h4{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);font-weight:400}
+.credits dl{display:grid;grid-template-columns:260px 1fr;row-gap:10px;font-size:15px}
+.credits dt{color:var(--ink)}
+.credits .foot{grid-column:1/-1;margin-top:18px;font-size:14px;color:var(--dim)}
+
+@media (max-width:860px){
+ .w{padding:0 20px}.info{grid-template-columns:1fr 1fr}.mine,.credits{grid-template-columns:1fr}
+ .ppl,.two,.beat,.sys,.learn{grid-template-columns:1fr}.beat:nth-child(even) .bt{order:0}
+ .credits dl{grid-template-columns:1fr}.credits dd{margin-bottom:8px}
+}
+</style>
+</head>
+<body>
+<a class="back" href="index.html">← BR!TTAN¥</a>
+
+<header class="w hero">
+  <div class="kick">MIT Tangible Interfaces · 2025 · CHI EA ’26</div>
+  <h1>What if you could <em>taste</em> a memory?</h1>
+  <p class="lede">Mnemonic Mixology listens to a story you tell and pours it into a glass. I designed the moment where an AI tells you what you felt.</p>
+  <div class="cover"><img src="covers/mnemonic.jpg" alt="The Mnemonic Mixology dispenser"></div>
+
+  <dl class="info">
+    <div><dt>My role</dt><dd>UX &amp; Visual Storytelling</dd></div>
+    <div><dt>Team</dt><dd>Junzhe Guo, Ariel Adhidevara, Xiaoyang Wu, Riddhi Kasar, Abby Wan<span>6 people, MIT × Harvard</span></dd></div>
+    <div><dt>Context</dt><dd>MIT Tangible Interfaces<span>2025</span></dd></div>
+    <div><dt>Outcome</dt><dd>CHI EA ’26 poster<span>Barcelona, 3rd author</span></dd></div>
+  </dl>
+  <div class="mine">
+    <h4>What I did</h4>
+    <ul>
+      <li>Built the two user personas that split the experience into private and shared use.</li>
+      <li>Drew the six-beat storyboard that the whole team designed around.</li>
+      <li>Designed the interface flow and the visual language, from telling a memory to tasting it.</li>
+    </ul>
+  </div>
+</header>
+
+<main class="w">
+
+<section>
+  <div class="num">01 · The problem</div>
+  <h2>Memories live on screens. <em>Feelings</em> don’t.</h2>
+  <div class="p nw">
+    <p>We keep our memories as photos and videos, so revisiting them always means looking at a screen. But the thing that actually pulls a moment back is usually a taste or a smell.</p>
+    <p>Research backs this up. Taste and smell trigger memories more vividly than images, and people map tastes to emotions in surprisingly consistent ways: sweet feels warm, bitter feels like loss.</p>
+  </div>
+</section>
+
+<section>
+  <div class="num">02 · The real design problem</div>
+  <h2>The hard part wasn’t the machine. It was the moment an AI tells you <em>what you felt</em>.</h2>
+  <div class="p nw">
+    <p>You say something private out loud. A system listens, decides what emotion it heard, and turns that into a drink. If that moment feels clinical, nobody tells it anything real.</p>
+    <p>So my question was simple: <b>how do you make people feel understood, not analyzed?</b></p>
+  </div>
+</section>
+
+<section>
+  <div class="num">03 · Who we designed for</div>
+  <h2>Two people, two very different reasons to <em>remember</em>.</h2>
+  <div class="ppl">
+    <div class="card">
+      <div class="tag">The Keeper · she/her</div>
+      <h3>Nova</h3>
+      <q>“I want to feel that moment again, not just remember it.”</q>
+      <p>Moved from a small town to a big city and lives alone. After losing someone close, she wants a way to revisit the sounds, tastes and atmosphere of back then. She uses it alone, late at night or on anniversaries.</p>
+    </div>
+    <div class="card">
+      <div class="tag">The Connector · he/him</div>
+      <h3>Vox</h3>
+      <q>“I want memories to become something we can taste, something we can share.”</q>
+      <p>Social and energetic. He wants gatherings where friends laugh, reflect and trade stories. For him a memory is a conversation starter, and the drink is something everyone can try.</p>
+    </div>
+  </div>
+  <div class="p nw"><p>Nova needs privacy and gentleness. Vox needs it to be fun and quick to share. That split shaped how the interface talks back to you.</p></div>
+</section>
+
+<section>
+  <div class="num">04 · Designing the moment</div>
+  <h2>Follow one memory from <em>story</em> to glass.</h2>
+  <div class="beats">
+
+    <div class="beat"><div class="bt"><div class="n">1</div><h3>Recall</h3><p>It starts before the machine. Someone thinks of a moment worth revisiting.</p></div>
+      <figure><div class="slot"><div class="ph">Storyboard frame 1 · Memory recall</div></div></figure></div>
+
+    <div class="beat"><div class="bt"><div class="n">2</div><h3>Tell the machine</h3><p>You speak the memory out loud. The screen shows it’s listening, nothing more.</p>
+      <div class="dec"><span>Design decision</span>No buttons while you talk. A soft listening state keeps attention on the story, not the interface.</div></div>
+      <figure><div class="slot"><div class="ph">Storyboard frame 2 + interface: telling the machine</div></div></figure></div>
+
+    <div class="beat"><div class="bt"><div class="n">3</div><h3>Being understood</h3><p>The system reads emotion and theme from what you said.</p>
+      <div class="dec"><span>Design decision</span>Show the reading as words and color, never as scores. It should feel like someone reflecting back, not a diagnosis.</div></div>
+      <figure><div class="slot"><div class="ph">Storyboard frame 3 + interface: emotion reading</div></div></figure></div>
+
+    <div class="beat"><div class="bt"><div class="n">4</div><h3>A recipe is born</h3><p>Emotion and theme map to seven flavors, then to pump timings.</p></div>
+      <figure><div class="slot"><div class="ph">Storyboard frame 4 + interface: personalized recipe</div></div></figure></div>
+
+    <div class="beat"><div class="bt"><div class="n">5</div><h3>The pour</h3><p>The machine mixes your drink in front of you.</p>
+      <div class="dec"><span>Design decision</span>We left the tubes exposed on purpose, so you watch the colors of your memory flow into the glass. The wait becomes a ritual.</div></div>
+      <figure><div class="slot"><div class="ph">Storyboard frame 5 + photo of the pour</div></div></figure></div>
+
+    <div class="beat"><div class="bt"><div class="n">6</div><h3>Taste and reflect</h3><p>Raise the glass, drink it in one go. Then tell the system how close it got.</p>
+      <div class="dec"><span>Design decision</span>Picking up the glass and drinking is the real interface. Your feedback trains the emotion to taste mapping for next time.</div></div>
+      <figure><div class="slot"><div class="ph">Storyboard frame 6 + feedback screen</div></div></figure></div>
+
+  </div>
+</section>
+
+<section>
+  <div class="num">05 · Beyond the bar</div>
+  <h2>A memory you can <em>send</em>.</h2>
+  <div class="p nw"><p>For Vox, the app extends the experience past one room: send a memory to someone far away so they can taste it too, and keep a personal library of recipes that gets better with feedback.</p></div>
+  <div class="fig two">
+    <div class="slot"><div class="ph">Interface: web &amp; mobile app, memory library</div></div>
+    <div class="slot"><div class="ph">Interface: sharing a memory across distance</div></div>
+  </div>
+</section>
+
+<section>
+  <div class="num">06 · How it works</div>
+  <h2>Your voice becomes data, and data becomes a <em>drink</em>.</h2>
+  <div class="sys">
+    <div><b>Listen</b>Speech in the browser turns your story into text.<small>Software · Ariel, Xiaoyang</small></div>
+    <div><b>Interpret</b>An LLM extracts emotion, themes and a taste profile.<small>Software · Ariel, Xiaoyang</small></div>
+    <div><b>Map</b>Emotion plus theme plus a learned emotion to taste table makes a recipe.<small>Software · Ariel, Xiaoyang</small></div>
+    <div><b>Pour</b>Pump timings go to an Arduino that drives seven channels.<small>Hardware · Junzhe</small></div>
+  </div>
+  <div class="fig"><div class="slot"><div class="ph">Hardware photo · credit: Hardware by Junzhe Guo</div></div><div class="cap">Hardware and fabrication by Junzhe (Sebastian) Guo.</div></div>
+</section>
+
+<section>
+  <div class="num">07 · The film</div>
+  <h2>Let’s behold the <em>mixology</em>.</h2>
+  <div class="fig"><div class="slot"><div class="ph">Project film embed</div></div></div>
+</section>
+
+<section>
+  <div class="num">08 · What I learned</div>
+  <h2>Whose interpretation <em>counts</em>?</h2>
+  <div class="learn">
+    <div><b>Let people correct the AI.</b>When a system reads your feelings, the user should be able to say “not quite” and be heard. That one loop changed how trustworthy it felt.</div>
+    <div><b>Wait time is design time.</b>The pour takes a while. Making it visible turned a loading state into the part people remembered most.</div>
+    <div><b>Personas earn their keep.</b>Nova and Vox weren’t decoration. They forced two answers to “how private is this?”, and the product needed both.</div>
+  </div>
+</section>
+
+<div class="credits">
+  <h4>Credits</h4>
+  <dl>
+    <dt>Junzhe (Sebastian) Guo</dt><dd>Industrial design, hardware &amp; circuit</dd>
+    <dt>Ariel Adhidevara</dt><dd>Software &amp; interaction design</dd>
+    <dt>Xiaoyang Wu</dt><dd>Software &amp; programming</dd>
+    <dt>Riddhi Kasar</dt><dd>Research &amp; ideation</dd>
+    <dt>Abby Wan</dt><dd>Literature review</dd>
+    <dt>Brittany Liu</dt><dd>Visual storytelling &amp; UX</dd>
+    <div class="foot">Developed in Tangible Interfaces at MIT with students from Harvard GSD and Harvard GSE. Published at CHI Extended Abstracts ’26, Barcelona.</div>
+  </dl>
+</div>
+
+</main>
+</body>
+</html>
