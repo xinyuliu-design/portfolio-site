@@ -542,14 +542,12 @@ body::before{filter:saturate(.18)}
 
 <section id="challenges" style="max-width: none; margin: 0 auto; padding: 144px 40px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
 <div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #2a2a2a; padding-top: 24px; gap: 16px; flex-wrap: wrap">
-<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px">Design Challenges</span>
-<span style="font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .06em; color: #8a8a8a">TIMED SOLO PRODUCT CHALLENGES · 3</span>
+<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px">Design Challenge</span>
+<span style="font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .06em; color: #8a8a8a">PRODUCT DESIGN · SOLO</span>
 </div>
-<p class="chi">Timed product challenges, each a few days to a week of solo work. They’re under NDA, so I walk through them in interviews.</p>
+<p class="chi">A timed, solo product challenge. It’s under NDA, so I walk through it in interviews.</p>
 <div class="chg">
 <button class="chc" type="button"><span class="chm">Design challenge · Solo</span><span class="cht">Story Hub</span><span class="chd">Helping people follow a news story from the moment they search for it.</span><span class="chl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Available on request</span></button>
-<button class="chc" type="button"><span class="chm">Design challenge · Solo</span><span class="cht">Founder Oracle</span><span class="chd">An omikuji-inspired ritual that matches founders through AI-written messages and symbols.</span><span class="chl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Available on request</span></button>
-<button class="chc" type="button"><span class="chm">Design challenge · Solo</span><span class="cht">Wonderboat</span><span class="chd">Details shared on request.</span><span class="chl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Available on request</span></button>
 </div>
 </section>
 
@@ -804,7 +802,12 @@ const la=40.71*DD,lo=-74*DD,cc=Math.cos(la),x=cc*Math.sin(lo-G.lon0),y0=Math.sin
 <script>(function(){var l=null;function f(){var n=innerHeight+scrollY>document.documentElement.scrollHeight-130,p=document.querySelector('nav.pill.links'),r=p&&p.getBoundingClientRect(),k=n+'|'+(r?[Math.round(r.left),Math.round(r.top),Math.round(r.height)].join(','):'');if(k!==l){l=k;try{window.top.postMessage({atmLift:n,atmPill:r?[r.left,r.top,r.height]:null},'*')}catch(e){}}}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setInterval(f,800)})();</script>
 <style id="challenges-css">
 #challenges .chi{margin:-8px 0 0;max-width:620px;font:300 16px/1.55 Inter,sans-serif;color:#8a8a8a}
-#challenges .chg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+#challenges .chg{display:grid;grid-template-columns:1fr;gap:24px}
+#challenges .chc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:48px;min-height:200px!important;padding:32px!important}
+#challenges .chc .cht{font-size:30px!important}
+#challenges .chc .chd{max-width:520px;font-size:16px!important}
+#challenges .chc .chl{grid-column:2;grid-row:1/4;align-self:end;margin:0!important;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+@media (max-width:900px){#challenges .chc{grid-template-columns:1fr!important}#challenges .chc .chl{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px!important}}
 #challenges .chc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:230px;padding:24px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-family:Inter,sans-serif;transition:box-shadow .3s,background .3s,transform .3s}
 #challenges .chc:hover{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transform:translateY(-2px)}
 #challenges .chc:focus-visible{box-shadow:inset 0 0 0 1px rgba(220,225,240,.5)}
