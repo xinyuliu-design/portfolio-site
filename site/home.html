@@ -540,17 +540,6 @@ body::before{filter:saturate(.18)}
 </div>
 </section>
 
-<section id="challenges" style="max-width: none; margin: 0 auto; padding: 144px 40px 0; box-sizing: border-box; display: flex; flex-direction: column; gap: 32px">
-<div style="display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #2a2a2a; padding-top: 24px; gap: 16px; flex-wrap: wrap">
-<span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px">Design Challenge</span>
-<span style="font-family: Inter, sans-serif; font-size: 12px; letter-spacing: .06em; color: #8a8a8a">PRODUCT DESIGN · SOLO</span>
-</div>
-<p class="chi">A timed, solo product challenge. It’s under NDA, so I walk through it in interviews.</p>
-<div class="chg">
-<button class="chc" type="button"><span class="chm">Design challenge · Solo</span><span class="cht">Story Hub</span><span class="chd">Helping people follow a news story from the moment they search for it.</span><span class="chl"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Available on request</span></button>
-</div>
-</section>
-
 <footer id="contact" style="position: relative; height: 880px; margin-top: 96px; overflow: hidden">
 <div class="aurora foot" aria-hidden="true"><span class="b1"></span><span class="b2"></span><span class="b3"></span><span class="b4"></span></div>
 <div class="gwrap" style="position: absolute; left: 50%; bottom: 64px; width: min(1180px, 100%); transform: translateX(-50%)">
@@ -800,32 +789,4 @@ const la=40.71*DD,lo=-74*DD,cc=Math.cos(la),x=cc*Math.sin(lo-G.lon0),y0=Math.sin
 #vp.link:not(.on){width:34px!important;height:34px!important;background-size:34px 34px!important}
 #vp:not(.on) .tick{display:none!important}</style>
 <script>(function(){var l=null;function f(){var n=innerHeight+scrollY>document.documentElement.scrollHeight-130,p=document.querySelector('nav.pill.links'),r=p&&p.getBoundingClientRect(),k=n+'|'+(r?[Math.round(r.left),Math.round(r.top),Math.round(r.height)].join(','):'');if(k!==l){l=k;try{window.top.postMessage({atmLift:n,atmPill:r?[r.left,r.top,r.height]:null},'*')}catch(e){}}}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setInterval(f,800)})();</script>
-<style id="challenges-css">
-#challenges .chi{margin:-8px 0 0;max-width:620px;font:300 16px/1.55 Inter,sans-serif;color:#8a8a8a}
-#challenges .chg{display:grid;grid-template-columns:1fr;gap:24px}
-#challenges .chc{display:grid!important;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr;column-gap:48px;min-height:200px!important;padding:32px!important}
-#challenges .chc .cht{font-size:30px!important}
-#challenges .chc .chd{max-width:640px;font-size:16px!important}
-#challenges .chc .chl{grid-column:2;grid-row:1/4;align-self:end;justify-self:end;white-space:nowrap;margin:0!important;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-@media (max-width:900px){#challenges .chc{grid-template-columns:1fr!important}#challenges .chc .chl{grid-column:1;grid-row:auto;justify-self:start;margin-top:12px!important}}
-#challenges .chc{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:230px;padding:24px;border-radius:14px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.01));box-shadow:inset 0 0 0 1px rgba(255,255,255,.08);font-family:Inter,sans-serif;transition:box-shadow .3s,background .3s,transform .3s}
-#challenges .chc:hover{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.015));box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transform:translateY(-2px)}
-#challenges .chc:focus-visible{box-shadow:inset 0 0 0 1px rgba(220,225,240,.5)}
-#challenges .chm{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8a8a8a}
-#challenges .cht{font-size:22px;font-weight:500;letter-spacing:-.01em;color:#f2f2f2}
-#challenges .chd{font-size:15px;font-weight:300;line-height:1.5;color:#a3a3a3}
-#challenges .chl{margin-top:auto;display:inline-flex;align-items:center;gap:7px;font-size:12px;color:#c9ccd3}
-@media (max-width:900px){#challenges .chg{grid-template-columns:1fr}#challenges{padding:96px 20px 0!important}}
-#chmod{position:fixed;inset:0;z-index:2147483600;display:none;align-items:center;justify-content:center;background:rgba(5,6,9,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-#chmod.on{display:flex}
-#chmod .box{width:min(420px,88vw);padding:28px;border-radius:16px;background:#14151a;box-shadow:inset 0 0 0 1px rgba(255,255,255,.1),0 30px 80px rgba(0,0,0,.5);font-family:Inter,sans-serif;color:#a3a3a3}
-#chmod h3{font:500 20px/1.3 Inter,sans-serif;color:#f2f2f2;margin:0 0 10px}
-#chmod p{font:300 15px/1.55 Inter,sans-serif;margin:0 0 20px}
-#chmod .row{display:flex;gap:10px}
-#chmod a,#chmod button{all:unset;cursor:pointer;font-size:13px;padding:9px 16px;border-radius:999px}
-#chmod a{background:#f2f2f2;color:#111}
-#chmod button{color:#c9ccd3;box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
-</style>
-<div id="chmod" role="dialog" aria-modal="true" aria-labelledby="chmodt"><div class="box"><h3 id="chmodt">Available on request</h3><p>This challenge is under NDA, so it isn’t public. I’m happy to walk through it in an interview.</p><div class="row"><a href="mailto:xinyuliu@gse.harvard.edu?subject=Design%20challenge%20walkthrough">Email me</a><button type="button" class="x">Close</button></div></div></div>
-<script>(function(){var m=document.getElementById('chmod'),t=document.getElementById('chmodt');if(!m)return;document.querySelectorAll('#challenges .chc').forEach(function(c){c.addEventListener('click',function(){t.textContent=c.querySelector('.cht').textContent+' · Available on request';m.classList.add('on')})});function x(){m.classList.remove('on')}m.addEventListener('click',function(e){if(e.target===m)x()});m.querySelector('.x').addEventListener('click',x);addEventListener('keydown',function(e){if(e.key==='Escape')x()})})();</script>
 </body></html>
