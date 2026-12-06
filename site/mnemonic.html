@@ -96,6 +96,16 @@ h2 em{font-size:1.08em}
  .ppl,.two,.beat,.sys,.learn{grid-template-columns:1fr}.beat:nth-child(even) .bt{order:0}
  .credits dl{grid-template-columns:1fr}.credits dd{margin-bottom:8px}
 }
+
+/* storyboard grid (v2) */
+.beats{margin-top:40px;grid-template-columns:repeat(3,1fr);gap:36px 28px}
+.beat{display:block}
+.beat .n{font-size:34px}
+.beat h3{font-size:19px;margin:8px 0 6px}
+.beat p{font-size:15px}
+section>.dec{margin-top:48px;max-width:760px;padding:22px 24px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.6}
+section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
+@media (max-width:760px){.beats{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -104,11 +114,11 @@ h2 em{font-size:1.08em}
 <header class="w hero">
   <div class="kick">MIT Tangible Interfaces · 2025 · CHI EA ’26</div>
   <h1>What if you could <em>taste</em> a memory?</h1>
-  <p class="lede">Mnemonic Mixology listens to a story you tell and pours it into a glass. I designed the moment where an AI tells you what you felt.</p>
+  <p class="lede">Mnemonic Mixology listens to a story you tell and pours it into a glass. I shaped how that story gets told: who it’s for, how it unfolds, and how it looks.</p>
   <div class="cover"><img src="covers/mnemonic.jpg" alt="The Mnemonic Mixology dispenser"></div>
 
   <dl class="info">
-    <div><dt>My role</dt><dd>UX &amp; Visual Storytelling</dd></div>
+    <div><dt>My role</dt><dd>Visual Storytelling &amp; UX<span>Personas, storyboard, visual design</span></dd></div>
     <div><dt>Team</dt><dd>Junzhe Guo, Ariel Adhidevara, Xiaoyang Wu, Riddhi Kasar, Abby Wan<span>6 people, MIT × Harvard</span></dd></div>
     <div><dt>Context</dt><dd>MIT Tangible Interfaces<span>2025</span></dd></div>
     <div><dt>Outcome</dt><dd>CHI EA ’26 poster<span>Barcelona, 3rd author</span></dd></div>
@@ -116,9 +126,9 @@ h2 em{font-size:1.08em}
   <div class="mine">
     <h4>What I did</h4>
     <ul>
-      <li>Built the two user personas that split the experience into private and shared use.</li>
-      <li>Drew the six-beat storyboard that the whole team designed around.</li>
-      <li>Designed the interface flow and the visual language, from telling a memory to tasting it.</li>
+      <li>Built the two personas, Nova and Vox, that split the experience into private and shared use.</li>
+      <li>Hand-drew the six-moment storyboard the team used to decide what happens on screen and what the body does.</li>
+      <li>Set the visual tone of the project and designed how we presented it.</li>
     </ul>
   </div>
 </header>
@@ -135,16 +145,16 @@ h2 em{font-size:1.08em}
 </section>
 
 <section>
-  <div class="num">02 · The real design problem</div>
-  <h2>The hard part wasn’t the machine. It was the moment an AI tells you <em>what you felt</em>.</h2>
+  <div class="num">02 · My part of the problem</div>
+  <h2>The most important step happens where nobody can <em>see</em> it.</h2>
   <div class="p nw">
-    <p>You say something private out loud. A system listens, decides what emotion it heard, and turns that into a drink. If that moment feels clinical, nobody tells it anything real.</p>
-    <p>So my question was simple: <b>how do you make people feel understood, not analyzed?</b></p>
+    <p>You tell the machine a memory. Somewhere inside, an emotion becomes data, and data becomes a recipe. That middle part is the whole idea, and it’s invisible.</p>
+    <p>Six of us came from industrial design, software, research and education. Before anyone built anything, we needed one shared picture of the experience. So my question was: <b>how do you make an invisible process feel like a ritual people want to try?</b></p>
   </div>
 </section>
 
 <section>
-  <div class="num">03 · Who we designed for</div>
+  <div class="num">03 · Who it’s for</div>
   <h2>Two people, two very different reasons to <em>remember</em>.</h2>
   <div class="ppl">
     <div class="card">
@@ -160,59 +170,52 @@ h2 em{font-size:1.08em}
       <p>Social and energetic. He wants gatherings where friends laugh, reflect and trade stories. For him a memory is a conversation starter, and the drink is something everyone can try.</p>
     </div>
   </div>
-  <div class="p nw"><p>Nova needs privacy and gentleness. Vox needs it to be fun and quick to share. That split shaped how the interface talks back to you.</p></div>
-</section>
-
-<section>
-  <div class="num">04 · Designing the moment</div>
-  <h2>Follow one memory from <em>story</em> to glass.</h2>
-  <div class="beats">
-
-    <div class="beat"><div class="bt"><div class="n">1</div><h3>Recall</h3><p>It starts before the machine. Someone thinks of a moment worth revisiting.</p></div>
-      <figure><div class="slot"><div class="ph">Storyboard frame 1 · Memory recall</div></div></figure></div>
-
-    <div class="beat"><div class="bt"><div class="n">2</div><h3>Tell the machine</h3><p>You speak the memory out loud. The screen shows it’s listening, nothing more.</p>
-      <div class="dec"><span>Design decision</span>No buttons while you talk. A soft listening state keeps attention on the story, not the interface.</div></div>
-      <figure><div class="slot"><div class="ph">Storyboard frame 2 + interface: telling the machine</div></div></figure></div>
-
-    <div class="beat"><div class="bt"><div class="n">3</div><h3>Being understood</h3><p>The system reads emotion and theme from what you said.</p>
-      <div class="dec"><span>Design decision</span>Show the reading as words and color, never as scores. It should feel like someone reflecting back, not a diagnosis.</div></div>
-      <figure><div class="slot"><div class="ph">Storyboard frame 3 + interface: emotion reading</div></div></figure></div>
-
-    <div class="beat"><div class="bt"><div class="n">4</div><h3>A recipe is born</h3><p>Emotion and theme map to seven flavors, then to pump timings.</p></div>
-      <figure><div class="slot"><div class="ph">Storyboard frame 4 + interface: personalized recipe</div></div></figure></div>
-
-    <div class="beat"><div class="bt"><div class="n">5</div><h3>The pour</h3><p>The machine mixes your drink in front of you.</p>
-      <div class="dec"><span>Design decision</span>We left the tubes exposed on purpose, so you watch the colors of your memory flow into the glass. The wait becomes a ritual.</div></div>
-      <figure><div class="slot"><div class="ph">Storyboard frame 5 + photo of the pour</div></div></figure></div>
-
-    <div class="beat"><div class="bt"><div class="n">6</div><h3>Taste and reflect</h3><p>Raise the glass, drink it in one go. Then tell the system how close it got.</p>
-      <div class="dec"><span>Design decision</span>Picking up the glass and drinking is the real interface. Your feedback trains the emotion to taste mapping for next time.</div></div>
-      <figure><div class="slot"><div class="ph">Storyboard frame 6 + feedback screen</div></div></figure></div>
-
-  </div>
-</section>
-
-<section>
-  <div class="num">05 · Beyond the bar</div>
-  <h2>A memory you can <em>send</em>.</h2>
-  <div class="p nw"><p>For Vox, the app extends the experience past one room: send a memory to someone far away so they can taste it too, and keep a personal library of recipes that gets better with feedback.</p></div>
   <div class="fig two">
-    <div class="slot"><div class="ph">Interface: web &amp; mobile app, memory library</div></div>
-    <div class="slot"><div class="ph">Interface: sharing a memory across distance</div></div>
+    <div class="slot"><div class="ph">Persona board · Nova</div></div>
+    <div class="slot"><div class="ph">Persona board · Vox</div></div>
+  </div>
+  <div class="p nw"><p>Nova needs privacy and gentleness. Vox needs it to be fun and easy to share. Writing them down gave the team two honest answers to “how private is this?”, and the product ended up needing both.</p></div>
+</section>
+
+<section>
+  <div class="num">04 · The storyboard</div>
+  <h2>Six moments, drawn <em>before</em> anything was built.</h2>
+  <div class="p nw"><p>I drew the whole experience by hand, from the first memory to the last sip. It became the one picture everyone designed around: the engineers used it to plan the pipeline, and the hardware followed its order.</p></div>
+  <div class="fig"><div class="slot"><div class="ph">Hand-drawn storyboard · six moments</div></div></div>
+  <div class="beats">
+    <div class="beat"><div class="bt"><div class="n">1</div><h3>Recall</h3><p>It starts before the machine. Someone thinks of a moment worth revisiting.</p></div></div>
+    <div class="beat"><div class="bt"><div class="n">2</div><h3>Tell the machine</h3><p>You speak the memory out loud.</p></div></div>
+    <div class="beat"><div class="bt"><div class="n">3</div><h3>Being understood</h3><p>The system reads the emotion and themes in what you said.</p></div></div>
+    <div class="beat"><div class="bt"><div class="n">4</div><h3>A recipe forms</h3><p>The emotion becomes a mix of flavors.</p></div></div>
+    <div class="beat"><div class="bt"><div class="n">5</div><h3>The pour</h3><p>You watch your memory flow into the glass.</p></div></div>
+    <div class="beat"><div class="bt"><div class="n">6</div><h3>Taste and reflect</h3><p>Raise the glass, drink, and tell the machine how close it got.</p></div></div>
+  </div>
+  <div class="dec"><span>What drawing it showed us</span>Once the waiting and the drinking were on paper, it was clear they weren’t dead time. They were the experience. That shifted the team toward a pour you can watch and toward drinking as the final interaction, instead of another screen.</div>
+</section>
+
+<section>
+  <div class="num">05 · Visual tone</div>
+  <h2>A bar tool that’s also a <em>translator</em>.</h2>
+  <div class="p nw">
+    <p>The project had to feel like two things at once: a careful piece of technology and a warm, old ritual of sharing a drink. I carried that tension through how we showed it.</p>
+    <p>The angular, faceted look stands for the technology. The bar ritual and the Chinese name we chose together, 憶注觥籌, stand for tradition. Exposed tubes let the colors of a memory show on the way to the glass.</p>
+  </div>
+  <div class="fig two">
+    <div class="slot"><div class="ph">Design rationale slide</div></div>
+    <div class="slot"><div class="ph">Title / key visual</div></div>
   </div>
 </section>
 
 <section>
-  <div class="num">06 · How it works</div>
+  <div class="num">06 · What the team built</div>
   <h2>Your voice becomes data, and data becomes a <em>drink</em>.</h2>
   <div class="sys">
-    <div><b>Listen</b>Speech in the browser turns your story into text.<small>Software · Ariel, Xiaoyang</small></div>
-    <div><b>Interpret</b>An LLM extracts emotion, themes and a taste profile.<small>Software · Ariel, Xiaoyang</small></div>
-    <div><b>Map</b>Emotion plus theme plus a learned emotion to taste table makes a recipe.<small>Software · Ariel, Xiaoyang</small></div>
-    <div><b>Pour</b>Pump timings go to an Arduino that drives seven channels.<small>Hardware · Junzhe</small></div>
+    <div><b>Listen</b>Speech turns your story into text.<small>Software · Ariel, Xiaoyang</small></div>
+    <div><b>Interpret</b>An LLM reads emotion, themes and a taste profile.<small>Software · Ariel, Xiaoyang</small></div>
+    <div><b>Map</b>Emotion and theme become a recipe that learns from feedback.<small>Software · Ariel, Xiaoyang</small></div>
+    <div><b>Pour</b>An Arduino drives seven pump channels.<small>Hardware · Junzhe</small></div>
   </div>
-  <div class="fig"><div class="slot"><div class="ph">Hardware photo · credit: Hardware by Junzhe Guo</div></div><div class="cap">Hardware and fabrication by Junzhe (Sebastian) Guo.</div></div>
+  <div class="fig"><div class="slot"><div class="ph">Machine photo</div></div><div class="cap">Hardware and fabrication by Junzhe (Sebastian) Guo. Interface and software by Ariel Adhidevara and Xiaoyang Wu.</div></div>
 </section>
 
 <section>
@@ -223,11 +226,11 @@ h2 em{font-size:1.08em}
 
 <section>
   <div class="num">08 · What I learned</div>
-  <h2>Whose interpretation <em>counts</em>?</h2>
+  <h2>Show the part nobody can <em>see</em>.</h2>
   <div class="learn">
-    <div><b>Let people correct the AI.</b>When a system reads your feelings, the user should be able to say “not quite” and be heard. That one loop changed how trustworthy it felt.</div>
-    <div><b>Wait time is design time.</b>The pour takes a while. Making it visible turned a loading state into the part people remembered most.</div>
+    <div><b>Draw it before you build it.</b>Six people from four disciplines read the same storyboard. It settled arguments faster than any meeting.</div>
     <div><b>Personas earn their keep.</b>Nova and Vox weren’t decoration. They forced two answers to “how private is this?”, and the product needed both.</div>
+    <div><b>Waiting is part of the story.</b>The moments we almost treated as loading time turned out to be the ones people remembered.</div>
   </div>
 </section>
 
@@ -239,7 +242,7 @@ h2 em{font-size:1.08em}
     <dt>Xiaoyang Wu</dt><dd>Software &amp; programming</dd>
     <dt>Riddhi Kasar</dt><dd>Research &amp; ideation</dd>
     <dt>Abby Wan</dt><dd>Literature review</dd>
-    <dt>Brittany Liu</dt><dd>Visual storytelling &amp; UX</dd>
+    <dt>Brittany Liu</dt><dd>Visual storytelling &amp; UX: personas, storyboard, visual design</dd>
     <div class="foot">Developed in Tangible Interfaces at MIT with students from Harvard GSD and Harvard GSE. Published at CHI Extended Abstracts ’26, Barcelona.</div>
   </dl>
 </div>
