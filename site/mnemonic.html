@@ -112,6 +112,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .steps div{border-radius:14px;padding:20px 18px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.5}
 .steps b{display:block;font-size:16px;margin-bottom:6px;color:var(--ink)}
 .steps small{display:block;margin-top:10px;font-size:12px;color:var(--dim)}
+.steps.flow{margin:28px 0 8px}.steps.flow div{padding:14px 16px;display:flex;justify-content:space-between;align-items:baseline}.steps.flow b{margin:0}.steps.flow small{margin:0}
 .q{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 .qh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:14px}
 .qh span{font:400 24px/1.3 Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
@@ -349,6 +350,11 @@ em,.s{text-shadow:none}
     <div><b>Project film</b>Directed and shot by me, showing the whole experience with a real person and a real memory.</div>
   </div>
   <div class="fig"><div class="slot auto"><img src="mnemonic/in-use.jpg" alt="Four moments of use: telling the machine, reading the screen, the pour, rating the drink" loading="lazy"></div><div class="cap">a · Tell it a memory&nbsp;&nbsp; b · It reads the emotion&nbsp;&nbsp; c · The pour&nbsp;&nbsp; d · Rate how close it got</div></div>
+  <figure class="cite">
+    <figcaption>Publication</figcaption>
+    <blockquote>Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii. 2026. <i>Mnemonic Mixology: Data Physicalization of Personal Memories.</i> In CHI Extended Abstracts ’26, April 13–17, 2026, Barcelona, Spain.</blockquote>
+    <div class="ca"><a href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">Read the paper <span>↗</span></a><button type="button" class="cp">Copy citation</button><span class="doi">doi.org/10.1145/3772363.3798477</span></div>
+  </figure>
 </section>
 
 <section>
@@ -369,14 +375,25 @@ em,.s{text-shadow:none}
 </section>
 
 <section>
-  <div class="num">02 · How we worked</div>
-  <h2>From a feeling to a working <em>machine</em>.</h2>
-  <div class="steps">
-    <div><b>Research</b>Taste, smell and emotion, and earlier taste interfaces.<small>Team</small></div>
-    <div><b>Personas</b>Who would use this, and why would they come back?<small>Me</small></div>
-    <div><b>Storyboard</b>Six hand-drawn moments, from memory to last sip.<small>Me</small></div>
-    <div><b>Build</b>Software pipeline and the physical dispenser.<small>Team</small></div>
-    <div><b>Film</b>The whole experience with a real person and a real memory.<small>Me</small></div>
+  <div class="num">02 · Design research</div>
+  <h2>Two people, six <em>moments</em>.</h2>
+  <div class="steps flow">
+    <div><b>Research</b><small>Team</small></div>
+    <div><b>Personas</b><small>Me</small></div>
+    <div><b>Storyboard</b><small>Me</small></div>
+    <div><b>Build</b><small>Team</small></div>
+    <div><b>Film</b><small>Me</small></div>
+  </div>
+  <div class="part">
+    <h3 class="ph3">Who it’s for</h3>
+    <div class="p nw"><p>Before anything was built, I wrote two personas to answer one question: why would someone come back? <b>Nova, the Keeper</b>, tells it a memory alone, late at night, and keeps the recipe. <b>Vox, the Connector</b>, uses it with friends, where two people telling the same story get different drinks.</p></div>
+    <div class="fig two"><div class="slot"><img src="mnemonic/slide-10.jpg" alt="Persona board for Nova, the Keeper" loading="lazy"></div><div class="slot"><img src="mnemonic/slide-11.jpg" alt="Persona board for Vox, the Connector" loading="lazy"></div></div>
+  </div>
+  <div class="part">
+    <h3 class="ph3">Six moments, drawn by hand</h3>
+    <div class="p nw"><p>Then I storyboarded the whole experience: recall, tell the machine, be understood, a recipe forms, the pour, taste and reflect. This became the script the team built to.</p></div>
+    <div class="fig sb"><figure><div class="slot sbf"><img src="mnemonic/story-1.jpg" alt="Storyboard frame 1: Recall" loading="lazy"></div><figcaption><span>1</span>Recall</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-2.jpg" alt="Storyboard frame 2: Tell the machine" loading="lazy"></div><figcaption><span>2</span>Tell the machine</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-3.jpg" alt="Storyboard frame 3: Being understood" loading="lazy"></div><figcaption><span>3</span>Being understood</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-4.jpg" alt="Storyboard frame 4: A recipe forms" loading="lazy"></div><figcaption><span>4</span>A recipe forms</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-5.jpg" alt="Storyboard frame 5: The pour" loading="lazy"></div><figcaption><span>5</span>The pour</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-6.jpg" alt="Storyboard frame 6: Taste and reflect" loading="lazy"></div><figcaption><span>6</span>Taste and reflect</figcaption></figure></div>
+    <p class="link-note">The same moments, in real use, are at the top of this page.</p>
   </div>
 </section>
 
@@ -385,14 +402,11 @@ em,.s{text-shadow:none}
   <h2>Five choices that shaped the <em>machine</em>.</h2>
   <div class="q">
     <div class="qh"><span>01 · Design for one person, or for a room?</span><i>My call</i></div>
-    <dl class="tri"><dt>The question</dt><dd>A memory machine could be a private ritual or a party trick. Each pulls the design in a different direction: one wants quiet and discretion, the other wants speed and spectacle.</dd><dt>What we chose</dt><dd>I wrote two personas and kept both. <b>Nova, the Keeper</b>, tells it a memory alone, late at night. <b>Vox, the Connector</b>, uses it with friends, where two people telling the same story get different drinks.</dd><dt>What it cost</dt><dd>Two sets of needs to satisfy instead of one. Every later choice had to work for someone alone at midnight and for a table of friends.</dd></dl>
-    <div class="fig two"><div class="slot"><img src="mnemonic/slide-10.jpg" alt="Persona board for Nova, the Keeper" loading="lazy"></div><div class="slot"><img src="mnemonic/slide-11.jpg" alt="Persona board for Vox, the Connector" loading="lazy"></div></div>
+    <dl class="tri"><dt>The question</dt><dd>A memory machine could be a private ritual or a party trick. Each pulls the design in a different direction: one wants quiet and discretion, the other wants speed and spectacle.</dd><dt>What we chose</dt><dd>Keep both personas. Rather than pick a winner, every feature had to serve Nova alone and Vox with friends.</dd><dt>What it cost</dt><dd>Two sets of needs to satisfy instead of one. Every later choice had to work for someone alone at midnight and for a table of friends.</dd></dl>
   </div>
   <div class="q">
     <div class="qh"><span>02 · Put the waiting on screen, or in the glass?</span><i>My call</i></div>
-    <dl class="tri"><dt>The question</dt><dd>Between telling a story and tasting it, there’s a pause while the machine thinks and pours. The easy answer was a loading screen.</dd><dt>What we chose</dt><dd>I drew all six moments by hand first: recall, tell, be understood, a recipe forms, the pour, taste. On paper the pour stopped looking like dead time. So it became something you watch through exposed tubes, and drinking became the last interaction instead of another screen.</dd><dt>What it cost</dt><dd>Less control over the experience. A screen can say anything; a pour can only show color and pace, and the hardware has to look good doing it.</dd></dl>
-    <div class="fig sb"><figure><div class="slot sbf"><img src="mnemonic/story-1.jpg" alt="Storyboard frame 1: Recall" loading="lazy"></div><figcaption><span>1</span>Recall</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-2.jpg" alt="Storyboard frame 2: Tell the machine" loading="lazy"></div><figcaption><span>2</span>Tell the machine</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-3.jpg" alt="Storyboard frame 3: Being understood" loading="lazy"></div><figcaption><span>3</span>Being understood</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-4.jpg" alt="Storyboard frame 4: A recipe forms" loading="lazy"></div><figcaption><span>4</span>A recipe forms</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-5.jpg" alt="Storyboard frame 5: The pour" loading="lazy"></div><figcaption><span>5</span>The pour</figcaption></figure><figure><div class="slot sbf"><img src="mnemonic/story-6.jpg" alt="Storyboard frame 6: Taste and reflect" loading="lazy"></div><figcaption><span>6</span>Taste and reflect</figcaption></figure></div>
-    <p class="link-note">Drawn first, then built: the same moments, in real use, are at the top of this page.</p>
+    <dl class="tri"><dt>The question</dt><dd>Between telling a story and tasting it, there’s a pause while the machine thinks and pours. The easy answer was a loading screen.</dd><dt>What we chose</dt><dd>Once the six moments were on paper, the pour stopped looking like dead time. So it became something you watch through exposed tubes, and drinking became the last interaction instead of another screen.</dd><dt>What it cost</dt><dd>Less control over the experience. A screen can say anything; a pour can only show color and pace, and the hardware has to look good doing it.</dd></dl>
   </div>
   <div class="q">
     <div class="qh"><span>03 · Should people trust what the AI says they felt?</span><i>Team</i></div>
@@ -444,16 +458,11 @@ em,.s{text-shadow:none}
 </section>
 
 <section>
-  <div class="num">05 · Impact &amp; reflection</div>
+  <div class="num">05 · Reflection</div>
   <h2>The best interface here was a <em>glass</em>.</h2>
   <div class="p nw">
-    <p>We published the project as a poster at CHI Extended Abstracts ’26 in Barcelona.</p>
-    <figure class="cite">
-      <figcaption>Publication</figcaption>
-      <blockquote>Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii. 2026. <i>Mnemonic Mixology: Data Physicalization of Personal Memories.</i> In CHI Extended Abstracts ’26, April 13–17, 2026, Barcelona, Spain.</blockquote>
-      <div class="ca"><a href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">Read the paper <span>↗</span></a><button type="button" class="cp">Copy citation</button><span class="doi">doi.org/10.1145/3772363.3798477</span></div>
-    </figure>
     <p><b>What I took away:</b> the most important part of an AI product is often the part nobody can see. My job was to make it something people could watch, hold and taste, and a storyboard did more for that than any screen we designed.</p>
+    <p><b>Still open:</b> an accurate drink and a pleasant one aren’t always the same. If a story is about loss, should the glass taste bitter? We let people rate how close it got, but whose reading of a memory counts is a question the machine can’t settle alone.</p>
     <p><b>Next:</b> a wider set of emotions and ingredients, cross-cultural studies of how taste maps to feeling, and a controlled test of whether tasting really helps people remember.</p>
   </div>
 </section>
