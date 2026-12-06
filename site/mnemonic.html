@@ -291,14 +291,14 @@ em,.s{text-shadow:none}
 
 .pubw{margin:36px 0 0}
 .pub{display:flex;align-items:center;gap:24px;padding:20px 22px 20px 24px;border-radius:16px;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;transition:background .3s,box-shadow .3s}
-.pub:hover{background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+
 .pub .pl{flex:1;display:flex;flex-direction:column;gap:6px;min-width:0}
 .pub .pk{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
 .pub .pt{font:500 16px/1.4 Inter,sans-serif;letter-spacing:-.005em;color:var(--ink)}
 .pub .pa{font:400 13px/1.5 Inter,sans-serif;color:var(--dim)}.pub .pa b{color:var(--ink);font-weight:500}
 .pub .go{display:flex;align-items:center;gap:10px;font:500 13px/1 Inter,sans-serif;white-space:nowrap;color:var(--ink)}
 .pub .go i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--ink);color:#f2f2ef;font-style:normal;font-size:15px;transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-.pub:hover .go i{transform:rotate(45deg)}
+.pub .go{text-decoration:none}.pub .go:hover i{transform:rotate(45deg)}.pub .acts{display:flex;flex-direction:column;align-items:flex-end;gap:10px}.pub .acm{font:500 12px/1 Inter,sans-serif;color:var(--dim);text-decoration:none;border-bottom:1px solid transparent}.pub .acm:hover{color:var(--ink);border-color:var(--ink)}
 .pubw .cp{margin:12px 0 0 0;font:500 12px/1 Inter,sans-serif;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;border-bottom:1px solid transparent}
 .pubw .cp:hover{color:var(--ink);border-color:var(--ink)}
 @media (max-width:700px){.pub{flex-direction:column;align-items:flex-start;gap:16px}}
@@ -354,10 +354,10 @@ em,.s{text-shadow:none}
   </div>
   <div class="fig"><div class="slot auto"><img src="mnemonic/in-use.jpg" alt="Four moments of use: telling the machine, reading the screen, the pour, rating the drink" loading="lazy"></div><div class="cap">a · Tell it a memory&nbsp;&nbsp; b · It reads the emotion&nbsp;&nbsp; c · The pour&nbsp;&nbsp; d · Rate how close it got</div></div>
   <div class="pubw">
-    <a class="pub" href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">
-      <span class="pl"><span class="pk">Paper · CHI EA ’26</span><span class="pt">Mnemonic Mixology: Data Physicalization of Personal Memories</span><span class="pa">Guo, Wu, Adhidevara, Kasar, <b>Liu</b>, Wan, Ishii</span></span>
-      <span class="go"><span>Read</span><i aria-hidden="true">↗</i></span>
-    </a>
+    <div class="pub">
+      <span class="pl"><span class="pk">CHI Extended Abstracts ’26 · Barcelona · April 13–17, 2026</span><span class="pt">Mnemonic Mixology: Data Physicalization of Personal Memories</span><span class="pa">Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii</span></span>
+      <span class="acts"><a class="go" href="https://freight.cargo.site/m/R3239999202461460941565076260485/Mnemonic-Mixology-Paper.pdf" target="_blank" rel="noopener"><span>Read PDF</span><i aria-hidden="true">↗</i></a><a class="acm" href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">ACM ↗</a></span>
+    </div>
     <button type="button" class="cp" data-cite="Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, Xinyu Liu, Sicen Wan and Hiroshi Ishii. 2026. Mnemonic Mixology: Data Physicalization of Personal Memories. In CHI Extended Abstracts ’26, April 13–17, 2026, Barcelona, Spain. https://doi.org/10.1145/3772363.3798477">Copy citation</button>
   </div>
 </section>
