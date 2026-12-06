@@ -131,6 +131,13 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .tri dt{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding-top:4px}
 .tri dd{margin:0;font-size:16px;line-height:1.65}
 @media (max-width:760px){.pg{grid-template-columns:1fr}.tri{grid-template-columns:1fr;gap:4px}.tri dd{margin-bottom:12px}}
+
+.outcome{padding-top:90px}
+.oc{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.oc div{border-radius:14px;padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.55}
+.oc b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink)}
+.outcome .fig{margin-top:24px}
+@media (max-width:760px){.oc{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -160,6 +167,17 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 </header>
 
 <main class="w">
+
+<section class="outcome">
+  <div class="num">The outcome</div>
+  <h2>A machine that turns a memory into a <em>drink</em>.</h2>
+  <div class="oc">
+    <div><b>Working prototype</b>Speak a memory, an AI reads its emotion, and seven pumps pour a drink that carries it.</div>
+    <div><b>CHI EA ’26</b>Published and presented as a poster in Barcelona. I’m the third author.</div>
+    <div><b>Project film</b>Directed and shot by me, showing the whole experience with a real person and a real memory.</div>
+  </div>
+  <div class="fig"><div class="slot"><div class="ph">Project film / machine in use</div></div></div>
+</section>
 
 <section>
   <div class="num">01 · Problem &amp; goal</div>
@@ -228,8 +246,6 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
     <div><b>Pour</b>An Arduino drives seven pump channels into one glass.<small>Hardware · Junzhe</small></div>
   </div>
   <div class="fig"><div class="slot"><div class="ph">Machine photo</div></div><div class="cap">Hardware and fabrication by Junzhe (Sebastian) Guo. Interface and software by Ariel Adhidevara and Xiaoyang Wu.</div></div>
-  <div class="p nw" style="margin-top:56px"><h4 class="sub">The film</h4><p>I directed and shot the project film, following the same six moments from the storyboard.</p></div>
-  <div class="fig"><div class="slot"><div class="ph">Project film embed</div></div></div>
 </section>
 
 <section>
