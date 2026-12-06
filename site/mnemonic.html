@@ -167,7 +167,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .pstack .p1:hover{transform:translate(-140%,-52%) rotate(-1deg) scale(1.08)}
 .pstack .p3:hover{transform:translate(40%,-50%) rotate(1deg) scale(1.08)}
 .pstack .p2:hover{transform:translate(-50%,-56%) rotate(0deg) scale(1.04)}
-.endph .cap{text-align:center;margin-top:18px}
+.endph .cap{margin-top:14px}
 @media (max-width:760px){.pstack{height:auto;display:grid;gap:18px}.pstack .ph{position:relative;top:auto;left:auto;width:auto;transform:none!important}.pstack .p2{order:-1}}
 @property --r{syntax:'<percentage>';initial-value:110%;inherits:false}
 .slot.wh.anim img{--r:-12%;-webkit-mask-image:linear-gradient(90deg,#000 var(--r),transparent calc(var(--r) + 10%));mask-image:linear-gradient(90deg,#000 var(--r),transparent calc(var(--r) + 10%))}
@@ -185,6 +185,12 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 @media (max-width:760px){.dtab .dr{grid-template-columns:1fr;gap:6px}.dtab .dh{display:none}.dtab .dr em{text-align:left}}
 .fig.vd4{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:760px){.fig.vd4{grid-template-columns:1fr}}.fig.vd3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media (max-width:760px){.fig.vd3{grid-template-columns:1fr}}
 .fig.appv{display:grid;grid-template-columns:calc(66.667% - 4px) 1fr;gap:12px;align-items:end}.fig.appv .appt{padding:0 8px 8px 4px;font-size:14px;line-height:1.55;color:var(--mid)}.fig.appv .appt b{display:block;font-weight:500;color:var(--ink);font-size:16px;margin-bottom:6px}.fig.appv .appt p{margin:0}@media (max-width:760px){.fig.appv{grid-template-columns:1fr}.fig.appv .appt{padding:8px 0}}
+.bento{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.bento .slot{aspect-ratio:auto;height:auto;background:#ddd}
+.bento .b1{grid-row:1/3}.bento img{width:100%;height:100%;object-fit:cover;display:block}
+.bento .b2 img,.bento .b3 img{aspect-ratio:3/2}
+@media (max-width:760px){.bento{grid-template-columns:1fr}.bento .b1{grid-row:auto}}
+.slot.flat{background:transparent!important;box-shadow:none!important;border-radius:0!important}.slot.flat img{mix-blend-mode:multiply}
 .slot.wh{background:transparent!important;padding:3.5% 4%;border-radius:0!important;box-shadow:inset 0 0 0 1px #b9bab5!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
 .back{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);color:var(--mid)}
 .card{background:rgba(255,255,255,.55)}
@@ -454,7 +460,7 @@ em,.s{text-shadow:none}
   <div class="part">
     <h3 class="ph3">Software · From feeling to recipe</h3>
     <div class="p nw"><p>Gemini and tweetnlp read emotion and theme. Emotion picks the base, themes tune the rest, and ratings refine the table.</p></div>
-    <div class="fig"><div class="slot auto"><img src="mnemonic/mapping.jpg" alt="Emotion plus theme plus emotion-to-taste mapping equals recipe, with the feedback loop" loading="lazy"></div></div>
+    <div class="fig"><div class="slot auto flat"><img src="mnemonic/mapping.jpg" alt="Emotion plus theme plus emotion-to-taste mapping equals recipe, with the feedback loop" loading="lazy"></div></div>
   </div>
 
   <div class="part">
@@ -483,11 +489,11 @@ em,.s{text-shadow:none}
   </div>
 </section>
 
-<div class="endph"><div class="pstack">
-  <figure class="ph p1"><img src="mnemonic/review-1.jpg" alt="Presenting at the final review, with the title slide on screen" loading="lazy"><figcaption>The pitch</figcaption></figure>
-  <figure class="ph p3"><img src="mnemonic/review-2.jpg" alt="The team in front of the title slide at the final review" loading="lazy"><figcaption>After the demo</figcaption></figure>
-  <figure class="ph p2"><img src="mnemonic/final-review.jpg" alt="The team with Professor Hiroshi Ishii, holding the dispenser and raising glasses" loading="lazy"><figcaption>Cheers, with Prof. Ishii</figcaption></figure>
-</div><div class="cap">Final review, MAS.834 Tangible Interfaces, MIT Media Lab.</div></div>
+<div class="endph"><div class="bento">
+  <div class="b1 slot"><img src="mnemonic/final-review.jpg" alt="The team with Professor Hiroshi Ishii, holding the dispenser and raising glasses" loading="lazy"></div>
+  <div class="b2 slot"><img src="mnemonic/review-1.jpg" alt="Presenting at the final review, with the title slide on screen" loading="lazy"></div>
+  <div class="b3 slot"><img src="mnemonic/review-2.jpg" alt="The team in front of the title slide at the final review" loading="lazy"></div>
+</div><div class="cap">Final review, MAS.834 Tangible Interfaces, MIT Media Lab, with Prof. Hiroshi Ishii.</div></div>
 <div class="credits">
   <h4>Credits</h4>
   <dl>
