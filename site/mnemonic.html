@@ -516,7 +516,7 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
 </section>
 
 <header class="w hero">
-  <div class="why">
+  <div class="why" id="s-overview">
     <div class="wr"><span class="lb">The problem</span><p class="pr">A photo shows who was there. It rarely brings back <b>how it felt</b>.</p></div>
     <div class="wr"><span class="lb">Our vision</span><p class="vs">A world where memories become something you can <em>taste</em>, kept in a liquid library that brings us back to how we <em>felt</em>.</p></div>
     <div class="wr"><span class="lb">What we built</span><p class="bt">Mnemonic Mixology listens to a memory, reads the emotion, and pours it into a drink.</p></div>
@@ -534,7 +534,7 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
 <main class="w">
 
 <nav class="toc" aria-label="On this page">
-  <a href="#s-outcome"><span>Outcome</span></a><a href="#s-problem"><span>Problem</span></a><a href="#s-research"><span>Research</span></a><a href="#s-decisions"><span>Decisions</span></a><a href="#s-solution"><span>Solution</span></a><a href="#s-reflection"><span>Reflection</span></a>
+  <a href="#s-overview"><span>Overview</span></a><a href="#s-outcome"><span>Outcome</span></a><a href="#s-problem"><span>Problem</span></a><a href="#s-research"><span>Research</span></a><a href="#s-decisions"><span>Decisions</span></a><a href="#s-solution"><span>Solution</span></a><a href="#s-reflection"><span>Reflection</span></a>
 </nav>
 <section class="outcome" id="s-outcome">
   <div class="num">The outcome</div>
@@ -693,9 +693,9 @@ var r=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio
 var sc=new T.Scene(),cam=new T.OrthographicCamera(-1,1,1,-1,-5000,5000);
 var tl=new T.TextureLoader();tl.setCrossOrigin('anonymous');var n=0;function ok(){if(++n==2)sg.classList.add('lgx-on')}
 var m1=tl.load(TX+'earth_atmos_2048.jpg',ok),m2=tl.load(TX+'earth_clouds_1024.png',ok);m1.anisotropy=8;m1.minFilter=T.LinearMipmapLinearFilter;m1.generateMipmaps=true;
-var mat=new T.ShaderMaterial({uniforms:{m:{value:m1},c:{value:m2},L:{value:new T.Vector3(-.35,.75,.55).normalize()}},
+var mat=new T.ShaderMaterial({uniforms:{m:{value:m1},c:{value:m2},L:{value:new T.Vector3(-.35,.75,.55).normalize()},S:{value:5.*Math.min(2,devicePixelRatio||1)}},
 vertexShader:'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-fragmentShader:'uniform sampler2D m;uniform sampler2D c;uniform vec3 L;varying vec2 vU;varying vec3 vN;float lum(vec2 u){return dot(texture2D(m,u).rgb,vec3(.3,.59,.11));}void main(){vec3 N=normalize(vN);vec2 e=vec2(.0016,.0016);float g=(lum(vU)*4.+lum(vU+vec2(e.x,0.))+lum(vU-vec2(e.x,0.))+lum(vU+vec2(0.,e.y))+lum(vU-vec2(0.,e.y))+lum(vU+e)+lum(vU-e)+lum(vU+vec2(e.x,-e.y))+lum(vU+vec2(-e.x,e.y)))/12.;float land=smoothstep(.10,.30,g);vec3 sea=vec3(.965,.963,.952);vec3 ground=mix(vec3(.875,.872,.858),vec3(.815,.812,.80),smoothstep(.28,.55,g));vec3 col=mix(sea,ground,land);float k=texture2D(c,vU).r;col=mix(col,vec3(.985,.983,.975),smoothstep(.2,.9,k)*.35);float d=dot(N,L);col*=.86+.14*smoothstep(-.4,.7,d);vec3 H=normalize(L+vec3(0.,0.,1.));col+=vec3(.6)*pow(max(dot(N,H),0.),40.)*(1.-land)*.25;float fr=pow(1.-max(N.z,0.),2.5);col=mix(col,vec3(.99,.99,.985),fr*.6);gl_FragColor=vec4(col,1.);}'});
+fragmentShader:'uniform sampler2D m;uniform sampler2D c;uniform vec3 L;uniform float S;varying vec2 vU;varying vec3 vN;float lum(vec2 u){return dot(texture2D(m,u).rgb,vec3(.3,.59,.11));}void main(){vec3 N=normalize(vN);vec2 e=vec2(.002,.002);float g=(lum(vU)*4.+lum(vU+vec2(e.x,0.))+lum(vU-vec2(e.x,0.))+lum(vU+vec2(0.,e.y))+lum(vU-vec2(0.,e.y))+lum(vU+e)+lum(vU-e)+lum(vU+vec2(e.x,-e.y))+lum(vU+vec2(-e.x,e.y)))/12.;float land=smoothstep(.12,.26,g);float sh=.75+.25*smoothstep(-.3,.8,dot(N,L));float edge=smoothstep(.0,.45,N.z);vec2 q=fract(gl_FragCoord.xy/S)-.5;float d=length(q);float rad=mix(.10,.38,land)*sh*mix(.55,1.,edge);float aa=1.2/S;float dm=1.-smoothstep(rad-aa,rad+aa,d);vec3 base=vec3(.958,.956,.948);vec3 ink=mix(vec3(.84,.84,.83),vec3(.36,.37,.39),land);vec3 col=mix(base,ink,dm*mix(.5,1.,edge));float rim=1.-smoothstep(.0,.025,N.z);col=mix(col,vec3(.62,.62,.61),rim*.8);gl_FragColor=vec4(col,1.);}'});
 var eg=new T.Group();eg.rotation.x=-.35;sc.add(eg);var s=new T.Mesh(new T.SphereGeometry(1,128,96),mat);eg.add(s);
 var W=0,H=0,vis=0,raf=0,t0=performance.now();
 function size(){var b=sg.getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;r.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix();var R=Math.min(W*.44,640),P=W<810?120:170;eg.scale.setScalar(R);eg.position.set(0,-H/2+P-R,0)}
