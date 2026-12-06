@@ -175,6 +175,16 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .slot.wh.anim.play.long img{animation-duration:4.6s}
 @keyframes flowr{0%{--r:-12%}18%{--r:22%}28%{--r:22%}44%{--r:48%}54%{--r:48%}70%{--r:74%}80%{--r:74%}100%{--r:110%}}
 .fig.film video{width:100%;display:block;background:#000;aspect-ratio:16/9}.oc a.ocl{display:block;border-radius:14px;padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.4);font-size:14px;line-height:1.55;color:var(--mid);text-decoration:none;transition:background .3s}.oc a.ocl:hover{background:rgba(255,255,255,.75)}.oc a.ocl b{display:block;font-weight:500;font-size:16px;margin-bottom:6px;color:var(--ink)}
+.dtab{margin-top:44px;border-top:1px solid var(--line)}
+.dtab .dr{display:grid;grid-template-columns:1.25fr 1.1fr 1fr 80px;gap:28px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5;color:var(--mid)}
+.dtab .dr b{font-weight:500;color:var(--ink);font-size:16px}.dtab .dr b i{font-style:normal;font-variant-numeric:tabular-nums;color:var(--dim);margin-right:12px;font-weight:400}
+.dtab .dr .tr{color:var(--dim)}
+.dtab .dr em{font:500 11px/1 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;font-style:normal;color:var(--dim);text-align:right}.dtab .dr em.me{color:var(--ink)}
+.dtab .dh{padding:12px 0}.dtab .dh span{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--dim)}
+.dtab+.fig{margin-top:40px}
+@media (max-width:760px){.dtab .dr{grid-template-columns:1fr;gap:6px}.dtab .dh{display:none}.dtab .dr em{text-align:left}}
+.fig.vd3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media (max-width:760px){.fig.vd3{grid-template-columns:1fr}}
+.fig.appv{display:grid;grid-template-columns:calc(66.667% - 4px) 1fr;gap:12px;align-items:end}.fig.appv .appt{padding:0 8px 8px 4px;font-size:14px;line-height:1.55;color:var(--mid)}.fig.appv .appt b{display:block;font-weight:500;color:var(--ink);font-size:16px;margin-bottom:6px}.fig.appv .appt p{margin:0}@media (max-width:760px){.fig.appv{grid-template-columns:1fr}.fig.appv .appt{padding:8px 0}}
 .slot.wh{background:transparent!important;padding:3.5% 4%;border-radius:16px!important;box-shadow:inset 0 0 0 1px #b9bab5!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
 .back{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);color:var(--mid)}
 .card{background:rgba(255,255,255,.55)}
@@ -417,34 +427,22 @@ em,.s{text-shadow:none}
   <div class="part">
     <h3 class="ph3">Visual direction</h3>
     <div class="p nw"><p>Memory as liquid: clear, shapeless, a little distorted. I set this look for the deck and the film, including the opening image of this page.</p></div>
-    <div class="fig"><div class="slot auto"><img src="mnemonic/visual-2.jpg" alt="Liquid shapes over a portrait" loading="lazy"></div></div>
+    <div class="fig vd3"><div class="slot auto"><img src="mnemonic/visual-3.jpg" alt="Key visual variation: two people behind liquid shapes" loading="lazy"></div><div class="slot auto"><img src="mnemonic/visual-1.jpg" alt="Key visual: two people behind clear liquid shapes" loading="lazy"></div><div class="slot auto"><img src="mnemonic/visual-2.jpg" alt="Liquid shapes over a portrait" loading="lazy"></div></div>
   </div>
 </section>
 
 <section>
   <div class="num">03 · Design decisions</div>
   <h2>Five choices that shaped the <em>machine</em>.</h2>
-  <div class="q">
-    <div class="qh"><span>01 · Design for one person, or for a room?</span><i>My call</i></div>
-    <dl class="tri"><dt>Question</dt><dd>A memory machine could be a private ritual or a party trick.</dd><dt>Choice</dt><dd>Keep both personas.</dd><dt>Cost</dt><dd>Every feature had to work alone and in a group.</dd></dl>
+  <div class="dtab">
+    <div class="dr dh"><span>Decision</span><span>We chose</span><span>Trade-off</span><span></span></div>
+    <div class="dr"><b><i>01</i>One person, or a room?</b><span>Keep both personas.</span><span class="tr">Every feature had to work alone and in a group.</span><em class="me">My call</em></div>
+    <div class="dr"><b><i>02</i>Wait on a screen, or in the glass?</b><span>Make the pour the wait, through exposed tubes.</span><span class="tr">A pour shows less than a screen can say.</span><em class="me">My call</em></div>
+    <div class="dr"><b><i>03</i>Trust what the AI says you felt?</b><span>Show the reasoning, and let people rate the drink.</span><span class="tr">The first drink is a guess.</span><em class="">Team</em></div>
+    <div class="dr"><b><i>04</i>Trick the senses, or change the drink?</b><span>Change what is actually poured.</span><span class="tr">Accurate can taste bad.</span><em class="">Team</em></div>
+    <div class="dr"><b><i>05</i>A lab tool, or a bar?</b><span>Both: a faceted body and a bar ritual.</span><span class="tr">Every visual had to pick a side.</span><em class="me">My call</em></div>
   </div>
-  <div class="q">
-    <div class="qh"><span>02 · Put the waiting on screen, or in the glass?</span><i>My call</i></div>
-    <dl class="tri"><dt>Question</dt><dd>The easy answer was a loading screen.</dd><dt>Choice</dt><dd>Make the pour the wait, through exposed tubes.</dd><dt>Cost</dt><dd>A pour shows less than a screen can say.</dd></dl>
-  </div>
-  <div class="q">
-    <div class="qh"><span>03 · Should people trust what the AI says they felt?</span><i>Team</i></div>
-    <dl class="tri"><dt>Question</dt><dd>An emotion reader can feel like a diagnosis.</dd><dt>Choice</dt><dd>Show the reasoning, and let people rate the drink.</dd><dt>Cost</dt><dd>The first drink is a guess.</dd></dl>
-  </div>
-  <div class="q">
-    <div class="qh"><span>04 · Trick the senses, or change the drink?</span><i>Team</i></div>
-    <dl class="tri"><dt>Question</dt><dd>Other taste interfaces fake flavor with cues.</dd><dt>Choice</dt><dd>Change what is actually poured.</dd><dt>Cost</dt><dd>Accurate can taste bad.</dd></dl>
-  </div>
-  <div class="q">
-    <div class="qh"><span>05 · Should it look like a lab tool, or a bar?</span><i>My call</i></div>
-    <dl class="tri"><dt>Question</dt><dd>Too technical feels cold; too cozy hides the AI.</dd><dt>Choice</dt><dd>Both: a faceted body and a bar ritual.</dd><dt>Cost</dt><dd>Every visual had to pick a side.</dd></dl>
-    <div class="fig two"><div class="slot auto"><img src="mnemonic/slide-01.jpg" alt="Title slide with the name 憶注觥籌 and clear liquid shapes" loading="lazy"></div><div class="slot auto"><img src="mnemonic/concept-bar.jpg" alt="Concept render: the dispenser on a bar counter" loading="lazy"></div></div><div class="cap">Technology and tradition: the deck’s liquid language, and a concept render of the machine in a bar.</div>
-  </div>
+  <div class="fig two"><div class="slot auto"><img src="mnemonic/slide-01.jpg" alt="Title slide with the name 憶注觥籌 and clear liquid shapes" loading="lazy"></div><div class="slot auto"><img src="mnemonic/concept-bar.jpg" alt="Concept render: the dispenser on a bar counter" loading="lazy"></div></div><div class="cap">Technology and tradition: the deck’s liquid language, and a concept render of the machine in a bar.</div>
 </section>
 
 <section>
@@ -464,7 +462,7 @@ em,.s{text-shadow:none}
     <h3 class="ph3">Interface · On the machine and in your pocket</h3>
     <div class="p nw"><p>Three states on the machine: talk, process, pour. A companion app keeps your recipes and feedback.</p></div>
     <div class="fig vids"><figure><div class="slot auto"><video autoplay muted loop playsinline preload="metadata" poster="mnemonic/ui-talk.jpg" aria-label="Machine screen: press to talk and recording"><source src="mnemonic/ui-talk.webm" type="video/webm"><source src="mnemonic/ui-talk.mp4" type="video/mp4"></video></div></figure><figure><div class="slot auto"><video autoplay muted loop playsinline preload="metadata" poster="mnemonic/ui-process.jpg" aria-label="Machine screen: processing the story"><source src="mnemonic/ui-process.webm" type="video/webm"><source src="mnemonic/ui-process.mp4" type="video/mp4"></video></div></figure><figure><div class="slot auto"><video autoplay muted loop playsinline preload="metadata" poster="mnemonic/ui-result.jpg" aria-label="Machine screen: the recipe and its story"><source src="mnemonic/ui-result.webm" type="video/webm"><source src="mnemonic/ui-result.mp4" type="video/mp4"></video></div></figure></div>
-    <div class="fig"><div class="slot auto" style="max-width:800px"><video autoplay muted loop playsinline preload="metadata" poster="mnemonic/ui-app-anim.jpg" aria-label="Companion app: listening, recipe breakdown and rating"><source src="mnemonic/ui-app-anim.webm" type="video/webm"><source src="mnemonic/ui-app-anim.mp4" type="video/mp4"></video></div></div>
+    <div class="fig appv"><div class="slot auto"><video autoplay muted loop playsinline preload="metadata" poster="mnemonic/ui-app-anim.jpg" aria-label="Companion app: listening, recipe breakdown and rating"><source src="mnemonic/ui-app-anim.webm" type="video/webm"><source src="mnemonic/ui-app-anim.mp4" type="video/mp4"></video></div><div class="appt"><b>Companion app</b><p>Your recipes, your ratings, and which pump holds which ingredient. It turns each pour into a collection you can revisit.</p></div></div>
   </div>
 
   <div class="part">
