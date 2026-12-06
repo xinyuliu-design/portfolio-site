@@ -387,6 +387,24 @@ em,.s{text-shadow:none}
 #blx-end .sg canvas.lgx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 -14px 40px rgba(17,17,17,.07))}
 #blx-end .sg.lgx-on canvas.lgx{opacity:1}
 
+
+.pub.v2{gap:28px;padding:22px 26px 22px 22px;border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.7),rgba(250,250,247,.5));box-shadow:inset 0 0 0 .5px rgba(0,0,0,.09),inset 0 1px 0 #fff,0 1px 2px rgba(0,0,0,.03),0 14px 34px -20px rgba(20,20,22,.22);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.pub.v2:hover{transform:translateY(-2px);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1),inset 0 1px 0 #fff,0 2px 4px rgba(0,0,0,.04),0 22px 44px -20px rgba(20,20,22,.3)}
+.pub.v2 .doc{position:relative;flex:none;width:62px;height:80px;border-radius:3px;background:#fdfdfb;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 6px 14px -6px rgba(0,0,0,.25);padding:9px 8px;box-sizing:border-box;display:flex;flex-direction:column;gap:4px;transform:rotate(-4deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.pub.v2:hover .doc{transform:rotate(0) translateY(-3px) scale(1.04)}
+.pub.v2 .doc i{display:block;height:3px;border-radius:2px;background:#2a2a2d}.pub.v2 .doc .h.s{width:62%;background:#9a9b9f}
+.pub.v2 .doc .cols{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:1;margin-top:3px}
+.pub.v2 .doc .cols i{height:auto;background:repeating-linear-gradient(180deg,#cfcfd2 0 1.5px,transparent 1.5px 4px)}
+.pub.v2 .doc b{position:absolute;left:8px;bottom:-1px;transform:translateY(50%);font:600 7.5px/1 Inter,sans-serif;letter-spacing:.06em;color:#fff;background:#141416;padding:3px 5px;border-radius:3px}
+.pub.v2 .pl{gap:8px}
+.pub.v2 .pk{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.06em}
+.pub.v2 .pk .tag{font:500 10px/1 Inter,sans-serif;font-style:normal;letter-spacing:.06em;color:var(--ink);padding:4px 7px;border-radius:999px;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.25);text-shadow:none}
+.pub.v2 .pt{font:400 25px/1.15 'Instrument Serif',serif;letter-spacing:-.005em}
+.pub.v2 .pa b{background:linear-gradient(transparent 62%,rgba(20,20,22,.1) 62%);padding:0 2px;margin:0 -2px}
+.pub.v2 .go{gap:12px}
+.pub.v2 .go i{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(20,20,22,.22);width:40px;height:40px;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s,color .3s,box-shadow .3s}
+.pub.v2:hover .go i{background:var(--ink);color:#f2f2ef;box-shadow:none;transform:rotate(45deg)}
+@media (max-width:700px){.pub.v2 .doc{display:none}}
 </style>
 <style id="blx-polish">
 /* pill: milky frosted glass, white raised indicator */
@@ -440,10 +458,11 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
   <div class="fig film" id="film"><div class="slot auto"><video controls playsinline preload="none" poster="mnemonic/film-poster.jpg"><source src="mnemonic/film.mp4" type="video/mp4"></video></div></div>
   <div class="fig"><div class="use4"><figure><div class="slot"><img src="mnemonic/use-1.jpg" alt="Telling the machine a memory" loading="lazy"></div><figcaption><span>a</span>Tell it a memory</figcaption></figure><figure><div class="slot"><img src="mnemonic/use-2.jpg" alt="Reading the emotion on screen" loading="lazy"></div><figcaption><span>b</span>It reads the emotion</figcaption></figure><figure><div class="slot"><img src="mnemonic/use-3.jpg" alt="The pour" loading="lazy"></div><figcaption><span>c</span>The pour</figcaption></figure><figure><div class="slot"><img src="mnemonic/use-4.jpg" alt="Rating how close it got" loading="lazy"></div><figcaption><span>d</span>Rate how close it got</figcaption></figure></div></div>
   <div class="pubw">
-    <div class="pub">
-      <span class="pl"><span class="pk">CHI Extended Abstracts ’26 · Barcelona · April 13–17, 2026</span><span class="pt">Mnemonic Mixology: Data Physicalization of Personal Memories</span><span class="pa">Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii</span></span>
-      <span class="acts"><a class="go" href="https://freight.cargo.site/m/R3239999202461460941565076260485/Mnemonic-Mixology-Paper.pdf" target="_blank" rel="noopener"><span>Read the paper</span><i aria-hidden="true">↗</i></a></span>
-    </div>
+    <a class="pub v2" href="https://freight.cargo.site/m/R3239999202461460941565076260485/Mnemonic-Mixology-Paper.pdf" target="_blank" rel="noopener">
+      <span class="doc" aria-hidden="true"><i class="h"></i><i class="h s"></i><span class="cols"><i></i><i></i></span><b>CHI ’26</b></span>
+      <span class="pl"><span class="pk"><em class="tag">Paper</em>CHI Extended Abstracts ’26 · Barcelona · April 13–17, 2026</span><span class="pt">Mnemonic Mixology: Data Physicalization of Personal Memories</span><span class="pa">Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii</span></span>
+      <span class="go"><span>Read the paper</span><i>↗</i></span>
+    </a>
   </div>
 </section>
 
