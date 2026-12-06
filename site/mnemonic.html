@@ -202,6 +202,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .tocred{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.tocred:hover{border-color:var(--ink)}#credits{scroll-margin-top:100px}
 .credits .foot{line-height:1.8}.credits .foot b{font-weight:500;color:var(--ink)}.credits .foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.credits .foot a:hover{border-color:var(--ink)}
 .pg li{color:var(--mid)}.pg li b{font-weight:500;color:var(--ink)}
+.use4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.use4 .slot{aspect-ratio:570/424}.use4 img{width:100%;height:100%;object-fit:cover;display:block}@media (max-width:760px){.use4{grid-template-columns:1fr 1fr}}
 .slot.wh{background:transparent!important;padding:3.5% 4%;border-radius:0!important;box-shadow:inset 0 0 0 1px #b9bab5!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
 .back{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);color:var(--mid)}
 .card{background:rgba(255,255,255,.55)}
@@ -403,7 +404,7 @@ em,.s{text-shadow:none}
     <a href="#film" class="ocl"><b>Project film ↓</b>Directed and shot by me.</a>
   </div>
   <div class="fig film" id="film"><div class="slot auto"><video controls playsinline preload="none" poster="mnemonic/film-poster.jpg"><source src="mnemonic/film.mp4" type="video/mp4"></video></div></div>
-  <div class="fig"><div class="slot auto"><img src="mnemonic/in-use.jpg" alt="Four moments of use: telling the machine, reading the screen, the pour, rating the drink" loading="lazy"></div><div class="cap">a · Tell it a memory&nbsp;&nbsp; b · It reads the emotion&nbsp;&nbsp; c · The pour&nbsp;&nbsp; d · Rate how close it got</div></div>
+  <div class="fig"><div class="use4"><div class="slot"><img src="mnemonic/use-1.jpg" alt="Telling the machine a memory" loading="lazy"></div><div class="slot"><img src="mnemonic/use-2.jpg" alt="Reading the emotion on screen" loading="lazy"></div><div class="slot"><img src="mnemonic/use-3.jpg" alt="The pour" loading="lazy"></div><div class="slot"><img src="mnemonic/use-4.jpg" alt="Rating how close it got" loading="lazy"></div></div><div class="cap">a · Tell it a memory&nbsp;&nbsp; b · It reads the emotion&nbsp;&nbsp; c · The pour&nbsp;&nbsp; d · Rate how close it got</div></div>
   <div class="pubw">
     <div class="pub">
       <span class="pl"><span class="pk">CHI Extended Abstracts ’26 · Barcelona · April 13–17, 2026</span><span class="pt">Mnemonic Mixology: Data Physicalization of Personal Memories</span><span class="pa">Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii</span></span>
