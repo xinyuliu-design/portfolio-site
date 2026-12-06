@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mnemonic Mixology · Brittany Liu</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..600&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0e11;--ink:#eef1f7;--mid:#a4a7ad;--dim:#6f7278;--line:rgba(255,255,255,.09);--glow:0 0 1px rgba(255,255,255,.7),0 0 22px rgba(225,232,255,.32)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -502,6 +502,27 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
 /* nav pill: stay milky over dark imagery */
 #bl-hdr .pill.tabs{background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(246,246,242,.8))!important;-webkit-backdrop-filter:blur(24px) saturate(1.1)!important;backdrop-filter:blur(24px) saturate(1.1)!important}
 #bl-hdr .tabs .tab{color:#5e6066!important}
+</style><style id="blx-match">
+/* nav pill: identical to the Framer project pages */
+#bl-hdr .pill.tabs{background:rgba(255,255,255,.6)!important;-webkit-backdrop-filter:blur(14px) saturate(1.5)!important;backdrop-filter:blur(14px) saturate(1.5)!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1),inset 0 1px 0 rgba(255,255,255,.7),0 4px 14px rgba(0,0,0,.06)!important}
+#bl-hdr .pill.tabs::before{opacity:0}
+#bl-hdr .ind{background:rgba(0,0,0,.07)!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.08)!important}
+#bl-hdr .tabs .tab{color:#666!important}#bl-hdr .tabs .tab.on,#bl-hdr .tabs .tab:hover{color:#111!important;font-weight:400}
+</style><style id="blx-square">
+/* rule: images square, controls rounded */
+.cover,.slot,.sb .slot.sbf,.slot.sbf,.fig video,.slot img,.slot video{border-radius:0!important}
+.lightbox img,.lb img{border-radius:0!important}
+</style><style id="blx-end-match">
+/* Keep exploring: identical to the Framer project pages */
+#blx-end .cd{position:relative;padding:0}
+#blx-end .cd:before{content:'';position:absolute;inset:-10px;pointer-events:none;border:1px solid var(--ink);opacity:.4;transition:opacity .35s,inset .35s cubic-bezier(.2,.8,.2,1);-webkit-mask:linear-gradient(#000 0 0) top left/12px 12px no-repeat,linear-gradient(#000 0 0) top right/12px 12px no-repeat,linear-gradient(#000 0 0) bottom left/12px 12px no-repeat,linear-gradient(#000 0 0) bottom right/12px 12px no-repeat;mask:linear-gradient(#000 0 0) top left/12px 12px no-repeat,linear-gradient(#000 0 0) top right/12px 12px no-repeat,linear-gradient(#000 0 0) bottom left/12px 12px no-repeat,linear-gradient(#000 0 0) bottom right/12px 12px no-repeat}
+#blx-end .cd:hover:before{opacity:1;inset:-14px}
+#blx-end .tx i{font:400 11px/1 'DM Mono',ui-monospace,monospace!important;letter-spacing:.08em!important;text-transform:none!important;color:var(--ink)!important;opacity:.6!important;margin-bottom:8px}
+#blx-end .tx b{font:500 22px/1.2 Inter,system-ui,sans-serif}
+#blx-end .cds{gap:32px}
+</style><style id="blx-top-match">
+#blx-end .top{width:34px!important;height:34px!important;border:0!important;border-radius:50%!important;display:inline-flex;align-items:center;justify-content:center;font:400 14px/1 Inter,system-ui,sans-serif!important;color:#f4f4f1!important;background:#141416!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 4px 12px -4px rgba(0,0,0,.3)!important;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .2s}
+#blx-end .top:hover{background:#2a2b30!important;transform:translateY(-2px)}
 </style></head>
 <body>
 <header class="topbar" id="bl-hdr"><div class="pill"><a class="brand" href="https://xinyuliu-design.com/" target="_top"><span class="pulse"></span>BR!TTAN¥ © 2026<span class="st">Available for work</span></a></div><nav class="pill tabs" aria-label="Sections"><span class="ind"></span><a class="tab on" data-k="work" href="https://xinyuliu-design.com/?to=work" target="_top">Work</a><a class="tab" data-k="craft" href="https://xinyuliu-design.com/?to=craft" target="_top">Craft</a><a class="tab lab" data-k="lab" role="link" aria-disabled="true">Lab<span class="soon">Coming soon</span></a></nav><nav class="pill links" aria-label="Links"><a class="tab about" href="https://xinyuliu-design.com/Info_about" target="_top" rel="noopener">About</a><a class="tab" href="https://drive.google.com/file/d/1SmFBxzMr3dV9qeLJVT_Rmw-XytFW7xOC/view" target="_blank" rel="noopener">Résumé</a></nav></header>
