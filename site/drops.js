@@ -33,7 +33,7 @@ function init(cv){
   var m=[.6,-.2],tm=[.6,-.2],vis=true,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();tm=[((e.clientX-r.left)/r.width-.5)*2,-((e.clientY-r.top)/r.height-.5)*2]},{passive:true});
   new IntersectionObserver(function(es){vis=es[0].isIntersecting}).observe(cv);
-  function size(){var d=Math.min(devicePixelRatio||1,1.5)*.75;cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);gl.viewport(0,0,cv.width,cv.height)}
+  function size(){var d=Math.min(devicePixelRatio||1,1.5)*.9;cv.width=Math.round(cv.clientWidth*d);cv.height=Math.round(cv.clientHeight*d);gl.viewport(0,0,cv.width,cv.height)}
   size();addEventListener('resize',size);
   var t0=performance.now();
   (function f(now){requestAnimationFrame(f);if(!vis)return;m[0]+=(tm[0]-m[0])*.05;m[1]+=(tm[1]-m[1])*.05;
