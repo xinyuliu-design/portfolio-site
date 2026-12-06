@@ -21,17 +21,17 @@ body.go #scene{transform:scale(3.6);opacity:0}
   linear-gradient(#000 0%,#030304 42%,#050608 58%,#020203 72%,#000 100%);transition:opacity .7s}
 body.go .room{opacity:0}
 .deck{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.frame{position:absolute;left:50%;top:42%;width:calc(var(--w) + 16px);aspect-ratio:2.75/1;transform:translate(-50%,-50%);border-radius:999px;padding:8px;
- background:#040405;box-shadow:inset 0 1px 0 rgba(255,255,255,.035),0 0 0 1px rgba(0,0,0,.9),0 30px 80px -30px rgba(0,0,0,.9);transition:box-shadow .7s,background .7s}
+.frame{position:absolute;left:50%;top:42%;width:calc(var(--w) + 40px);aspect-ratio:2.75/1;transform:translate(-50%,-50%);border-radius:999px;padding:20px;
+ background:radial-gradient(70% 90% at 50% 55%,rgba(120,150,220,.16),transparent 70%),linear-gradient(180deg,#24272d 0%,#14161a 18%,#0a0b0d 55%,#111316 100%);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.10),inset 0 -1px 0 rgba(255,255,255,.03),inset 0 0 0 1px rgba(255,255,255,.035),inset 0 0 22px 2px rgba(110,150,235,.10),inset 0 10px 18px -8px rgba(255,255,255,.05),0 0 0 1px rgba(0,0,0,.95),0 0 0 7px rgba(14,15,18,.9),0 0 0 8px rgba(255,255,255,.035),0 0 160px -10px rgba(70,110,200,.22),0 40px 90px -30px rgba(0,0,0,.95);transition:box-shadow .7s,background .7s}
 .win{position:relative;width:100%;height:100%;border-radius:999px;overflow:hidden;background:#000;cursor:pointer;
- box-shadow:0 0 0 1px rgba(190,205,235,.16),0 -1px 0 1px rgba(255,255,255,.04);
+ box-shadow:0 0 0 1px rgba(0,0,0,.95),0 0 0 3px #121418,0 0 0 4px rgba(160,185,240,.22),0 -3px 0 3px rgba(255,255,255,.06),0 4px 0 3px rgba(0,0,0,.65),0 0 28px 4px rgba(90,130,220,.18);
  -webkit-box-reflect:below 70px linear-gradient(transparent 65%,rgba(255,255,255,.04))}
 body.go .frame{background:transparent;box-shadow:none}
 
 body.go .win{box-shadow:none;-webkit-box-reflect:unset}
 .win canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity 1.8s ease}
 .earth-ready .win canvas{opacity:1}
-.win .glass{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(30% 40% at 18% 12%,rgba(255,255,255,.035),transparent 70%),linear-gradient(112deg,transparent 30%,rgba(255,255,255,.014) 37%,transparent 42%);box-shadow:inset 0 0 70px 18px rgba(0,0,0,.9),inset 0 6px 14px rgba(0,0,0,.9)}
+.win .glass{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(30% 40% at 18% 12%,rgba(255,255,255,.05),transparent 70%),linear-gradient(112deg,transparent 24%,rgba(255,255,255,.055) 30%,rgba(255,255,255,.018) 35%,transparent 40%),linear-gradient(112deg,transparent 41%,rgba(255,255,255,.03) 43%,transparent 46%),radial-gradient(1px 1px at 12% 58%,rgba(255,255,255,.2),transparent),radial-gradient(1px 1px at 46% 12%,rgba(255,255,255,.16),transparent),radial-gradient(1.5px 1.5px at 54% 84%,rgba(255,255,255,.12),transparent),radial-gradient(1px 1px at 93% 70%,rgba(255,255,255,.16),transparent),radial-gradient(1px 1px at 22% 30%,rgba(255,255,255,.22),transparent),radial-gradient(1px 1px at 63% 18%,rgba(255,255,255,.18),transparent),radial-gradient(1.5px 1.5px at 78% 64%,rgba(255,255,255,.14),transparent),radial-gradient(1px 1px at 35% 72%,rgba(255,255,255,.16),transparent),radial-gradient(1px 1px at 88% 38%,rgba(255,255,255,.14),transparent),radial-gradient(40% 30% at 70% 80%,rgba(255,255,255,.012),transparent 70%);box-shadow:inset 0 0 60px 14px rgba(0,0,0,.85),inset 0 8px 16px rgba(0,0,0,.9),inset 0 -1px 0 rgba(140,170,240,.12)}
 
 /* the loader, same language as the old Navigator bar */
 .ld{position:fixed;z-index:10;left:50%;top:calc(42% + (var(--w) + 16px)/2.75/2 + 6vh);width:min(360px,80vw);transform:translateX(-50%);transition:opacity .6s,filter .6s}
@@ -153,7 +153,13 @@ body.landed .ld .pc .msg{display:inline;animation:stIn .8s ease both}
 @keyframes stIn{from{opacity:0;filter:blur(4px)}to{opacity:1;filter:none}}
 </style>
 <style id="crosshair">html,body,#scene,.win{cursor:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2226%22%20height%3D%2226%22%20viewBox%3D%220%200%2026%2026%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cg%20stroke%3D%22%23f4f4f4%22%20stroke-width%3D%221.6%22%3E%3Cpath%20d%3D%22M13%203v5M13%2018v5M3%2013h5M18%2013h5%22/%3E%3C/g%3E%3Ccircle%20cx%3D%2213%22%20cy%3D%2213%22%20r%3D%221.5%22%20fill%3D%22%23f4f4f4%22/%3E%3C/svg%3E") 13 13,crosshair}</style>
-<style id="blx-tk2">.pp{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .05' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") 0 0/100% 100%,linear-gradient(180deg,#171615,#0f0e0e 60%,#0c0b0b)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35)!important}.lit{background:radial-gradient(60% 90% at var(--mx) var(--my),rgba(255,250,240,.07),transparent 60%),linear-gradient(165deg,rgba(255,255,255,.04),transparent 35%,transparent 75%,rgba(0,0,0,.2))!important}.tk .nt{position:absolute;z-index:6;left:72%;width:16px;height:16px;border-radius:50%;background:#000;transform:translateX(-50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;transition:opacity .3s}.tk .nt.t{top:-8px}.tk .nt.b{bottom:-8px}.tk.torn .nt{opacity:0}@media (max-width:760px){.tk .nt{display:none}}.mn .top h3,.sb .wa{text-shadow:0 1px 0 rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.04)}</style><style id="blx-hint3">.hint{margin-top:6px!important;font:400 14px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.005em!important;text-transform:none!important;color:rgba(231,233,238,.55)!important}.hint b{font-weight:500;color:#fff;text-shadow:0 0 14px rgba(200,215,255,.55)}</style><style id="blx-frame2">.frame{padding:0!important;background:transparent!important;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)!important}.win{box-shadow:0 0 0 1px rgba(210,222,245,.14),0 0 40px -10px rgba(140,170,230,.12)!important}.win .glass{background:linear-gradient(180deg,rgba(255,255,255,.035),transparent 20%)!important;box-shadow:inset 0 0 60px 14px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.04)!important}#deck{opacity:0!important}body.go .win{box-shadow:none!important}</style><style id="blx-flat">.foil{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--ink)!important}.mn .top h3,.sb .wa{text-shadow:none!important}.pp:after{opacity:.22!important}</style></head>
+<style id="blx-tk2">.pp{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='300'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .05' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E") 0 0/100% 100%,linear-gradient(180deg,#171615,#0f0e0e 60%,#0c0b0b)!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.7),inset 0 0 40px rgba(0,0,0,.35)!important}.lit{background:radial-gradient(60% 90% at var(--mx) var(--my),rgba(255,250,240,.07),transparent 60%),linear-gradient(165deg,rgba(255,255,255,.04),transparent 35%,transparent 75%,rgba(0,0,0,.2))!important}.tk .nt{position:absolute;z-index:6;left:72%;width:16px;height:16px;border-radius:50%;background:#000;transform:translateX(-50%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);pointer-events:none;transition:opacity .3s}.tk .nt.t{top:-8px}.tk .nt.b{bottom:-8px}.tk.torn .nt{opacity:0}@media (max-width:760px){.tk .nt{display:none}}.mn .top h3,.sb .wa{text-shadow:0 1px 0 rgba(0,0,0,.55),0 -1px 0 rgba(255,255,255,.04)}</style><style id="blx-hint3">.hint{margin-top:6px!important;font:400 14px/1.4 Inter,system-ui,sans-serif!important;letter-spacing:.005em!important;text-transform:none!important;color:rgba(231,233,238,.55)!important}.hint b{font-weight:500;color:#fff;text-shadow:0 0 14px rgba(200,215,255,.55)}</style><style id="blx-frame2">
+.frame{padding:12px!important;background:linear-gradient(180deg,#2a2d33 0%,#16181c 16%,#0b0c0e 52%,#131519 88%,#1c1f24 100%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -1px 0 rgba(255,255,255,.04),inset 0 0 0 1px rgba(255,255,255,.04),inset 0 0 22px 3px rgba(150,170,210,.06),0 0 0 1px rgba(0,0,0,.9),0 0 140px -20px rgba(80,120,210,.22),0 40px 90px -40px rgba(0,0,0,.9)!important}
+.win{box-shadow:0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(200,210,230,.16),0 -2px 6px 1px rgba(255,255,255,.05),0 0 30px 2px rgba(90,130,220,.16)!important}
+.win .glass{background:linear-gradient(112deg,transparent 22%,rgba(255,255,255,.05) 29%,rgba(255,255,255,.016) 34%,transparent 40%),linear-gradient(112deg,transparent 42%,rgba(255,255,255,.028) 44%,transparent 47%),radial-gradient(1px 1px at 22% 30%,rgba(255,255,255,.22),transparent),radial-gradient(1px 1px at 63% 18%,rgba(255,255,255,.18),transparent),radial-gradient(1.5px 1.5px at 78% 64%,rgba(255,255,255,.14),transparent),radial-gradient(1px 1px at 35% 72%,rgba(255,255,255,.16),transparent),radial-gradient(1px 1px at 12% 58%,rgba(255,255,255,.18),transparent),radial-gradient(1px 1px at 88% 38%,rgba(255,255,255,.14),transparent),linear-gradient(180deg,rgba(255,255,255,.035),transparent 20%)!important;box-shadow:inset 0 0 56px 12px rgba(0,0,0,.82),inset 0 8px 14px rgba(0,0,0,.85),inset 0 0 0 1px rgba(255,255,255,.05)!important}
+#deck{opacity:0!important}body.go .win{box-shadow:none!important}body.go .frame{background:transparent!important;box-shadow:none!important}
+@media (max-width:760px){.frame{padding:6px!important}}
+</style><style id="blx-flat">.foil{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:var(--ink)!important}.mn .top h3,.sb .wa{text-shadow:none!important}.pp:after{opacity:.22!important}</style></head>
 <body class="tix">
 <script>function atmShow(){try{window.top.postMessage({atmShow:1},'*')}catch(e){}}try{var _lb=+localStorage.getItem('blx-boarded-at')||0;if(sessionStorage.getItem('blx-boarded')==='1'||Date.now()-_lb<2592e6){document.body.className='skip';atmShow();addEventListener('load',atmShow)}}catch(e){}</script>
 <iframe id="home" src="home.html?v=9" title="Brittany Liu, product designer and creative technologist" allow="autoplay; fullscreen"></iframe>
@@ -305,21 +311,21 @@ r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpac
 const sc=new T.Scene();sc.background=new T.Color(0x000000);
 const cam=new T.PerspectiveCamera(38,2.75,.001,100);
 const LM=new T.LoadingManager();LM.onLoad=()=>document.documentElement.classList.add('earth-ready');const tl=new T.TextureLoader(LM),tx=n=>tl.load('tex/'+n);
-const day=tx('day_4k.jpg');day.colorSpace=T.SRGBColorSpace;day.anisotropy=8;
+const AN=r.capabilities.getMaxAnisotropy();const day=tx('day_4k.jpg');day.colorSpace=T.SRGBColorSpace;day.anisotropy=AN;
 const lit=tx('night_4k.jpg');lit.colorSpace=T.SRGBColorSpace;lit.anisotropy=8;
-const nrm=tx('earth_normal_2048.jpg'),spec=tx('earth_specular_2048.jpg'),clt=tx('clouds_4k.jpg');clt.anisotropy=8;
+const nrm=tx('earth_normal_2048.jpg'),spec=tx('earth_specular_2048.jpg'),clt=tx('clouds_4k.jpg');clt.anisotropy=AN;nrm.anisotropy=AN;
 const SUN=new T.Vector3(.35,.85,-.4).normalize();
 const sun=new T.DirectionalLight(0xffffff,2.6);sun.position.copy(SUN).multiplyScalar(10);sc.add(sun);
 sc.add(new T.AmbientLight(0x1a2240,.08));
 const E=new T.Group();sc.add(E);
 const G=new T.SphereGeometry(1,192,128);
-E.add(new T.Mesh(G,new T.MeshPhongMaterial({map:day,normalMap:nrm,normalScale:new T.Vector2(.9,.9),specularMap:spec,specular:new T.Color(0x2a3550),shininess:14})));
+E.add(new T.Mesh(G,new T.MeshPhongMaterial({map:day,normalMap:nrm,normalScale:new T.Vector2(2.2,2.2),specularMap:spec,specular:new T.Color(0x2a3550),shininess:14})));
 /* night lights only on the dark side */
 const NL=new T.ShaderMaterial({uniforms:{t:{value:lit},L:{value:SUN}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
  vertexShader:'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize((modelMatrix*vec4(normal,0.)).xyz);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform sampler2D t;uniform vec3 L;varying vec2 vU;varying vec3 vN;void main(){float d=dot(vN,L);float k=smoothstep(.08,-.22,d);vec3 c=texture2D(t,vU,.6).rgb;vec3 g=texture2D(t,vU,3.2).rgb;c=(pow(c,vec3(1.15))*1.0+g*.9)*vec3(1.5,1.0,.55)*3.6;gl_FragColor=vec4(c*k,1.);}'});
 E.add(new T.Mesh(new T.SphereGeometry(1.0004,192,128),NL));
-const CL=new T.Mesh(new T.SphereGeometry(1.006,160,110),new T.MeshLambertMaterial({color:0xffffff,alphaMap:clt,transparent:true,opacity:.85,depthWrite:false,emissive:new T.Color(0x0a1226)}));E.add(CL);
+const CL=new T.Mesh(new T.SphereGeometry(1.006,160,110),new T.MeshLambertMaterial({color:0xffffff,alphaMap:clt,transparent:true,opacity:.85,depthWrite:false,emissive:new T.Color(0x0a1226)}));E.add(CL);const CS=new T.Mesh(new T.SphereGeometry(1.0015,160,110),new T.MeshBasicMaterial({color:0x000000,alphaMap:clt,transparent:true,opacity:.32,depthWrite:false}));CS.rotation.set(.004,.006,0);E.add(CS);
 /* atmosphere: thin bright limb plus a soft outer haze */
 const UD={value:0};const AT=new T.ShaderMaterial({uniforms:{L:{value:SUN},uDay:UD},transparent:true,blending:T.AdditiveBlending,depthWrite:false,side:T.BackSide,
  vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normalize((modelMatrix*vec4(normal,0.)).xyz);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
@@ -330,11 +336,12 @@ const RIM=new T.ShaderMaterial({uniforms:{L:{value:SUN}},transparent:true,blendi
  vertexShader:'varying vec3 vN;varying vec3 vP;void main(){vN=normalize((modelMatrix*vec4(normal,0.)).xyz);vec4 w=modelMatrix*vec4(position,1.);vP=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
  fragmentShader:'uniform vec3 L;varying vec3 vN;varying vec3 vP;void main(){vec3 V=normalize(cameraPosition-vP);float f=1.-max(0.,dot(V,vN));float a=pow(f,4.)*.9*(.2+.8*smoothstep(-.3,.4,dot(vN,L)));gl_FragColor=vec4(vec3(.3,.55,1.)*a,a);}'});
 
+E.add(new T.Mesh(new T.SphereGeometry(1.012,200,140),RIM));
 /* stars */
 {const n=1800,p=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*2-1,a=Math.random()*6.283,s=Math.sqrt(1-u*u);p[i*3]=s*Math.cos(a)*40;p[i*3+1]=u*40;p[i*3+2]=s*Math.sin(a)*40}
  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));sc.add(new T.Points(g,new T.PointsMaterial({color:0xdfe6ff,size:.06,sizeAttenuation:true,transparent:true,opacity:.75})))}
 /* camera in low orbit, looking toward the horizon */
-const H=1.24;cam.position.set(0,0,H);cam.up.set(0,1,0);
+const H=1.32;cam.position.set(0,0,H);cam.up.set(0,1,0);
 const look=new T.Vector3(-.05,.94,.44);cam.lookAt(look);
 E.rotation.set(-.55,-.85,0);
 let raf=0,t0=0;window.__RY=-.85;
@@ -354,7 +361,8 @@ const PQ=new T.ShaderMaterial({uniforms:{tD:{value:RT.texture},uMix:{value:0},uC
  }`});
 const PS=new T.Scene();PS.add(new T.Mesh(new T.PlaneGeometry(2,2),PQ));const PC=new T.Camera();
 function size(){const w=cv.clientWidth,h=cv.clientHeight;if(!w)return;r.setSize(w,h,false);const d=r.getPixelRatio();RT.setSize(w*d,h*d);PQ.uniforms.uRes.value.set(w*d,h*d);PQ.uniforms.uCell.value=9*d;cam.aspect=w/h;cam.fov=w/h<2?48:36;cam.updateProjectionMatrix()}
-function frame(t){raf=requestAnimationFrame(frame);const s=(t-t0)/1000;E.rotation.y=window.__RY+s*.006;CL.rotation.y=s*.002;cam.position.z=H-Math.min(s,40)*.0016;r.setRenderTarget(RT);r.render(sc,cam);r.setRenderTarget(null);r.render(PS,PC)}
+let PX=0,PY=0,TX=0,TY=0;addEventListener('pointermove',e=>{TX=(e.clientX/innerWidth-.5);TY=(e.clientY/innerHeight-.5)},{passive:true});
+function frame(t){raf=requestAnimationFrame(frame);const s=(t-t0)/1000;PX+=(TX-PX)*.03;PY+=(TY-PY)*.03;cam.position.x=PX*.012;cam.position.y=-PY*.008;cam.lookAt(look);E.rotation.y=window.__RY+s*.006;CL.rotation.y=s*.002;CS.rotation.y=.006+s*.002;cam.position.z=H-Math.min(s,40)*.0008;r.setRenderTarget(RT);r.render(sc,cam);r.setRenderTarget(null);r.render(PS,PC)}
 const SN=SUN.clone(),SD=new T.Vector3(.5,.62,.6).normalize();
 window.CAB={mix(v){PQ.uniforms.uMix.value=v},sun(v){UD.value=v;r.toneMappingExposure=1.05+.15*v;SUN.copy(SN).lerp(SD,v).normalize();sun.position.copy(SUN).multiplyScalar(10);sun.intensity=2.6+.6*v},start(){t0=performance.now();size();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)},stop(){cancelAnimationFrame(raf);raf=0}};
 addEventListener('resize',()=>{if(raf)size()});
