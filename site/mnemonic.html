@@ -106,6 +106,20 @@ h2 em{font-size:1.08em}
 section>.dec{margin-top:48px;max-width:760px;padding:22px 24px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:16px;line-height:1.6}
 section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 @media (max-width:760px){.beats{grid-template-columns:1fr 1fr}}
+
+/* v3: process + decisions */
+.steps{margin-top:40px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.steps div{border-radius:14px;padding:20px 18px;box-shadow:inset 0 0 0 1px var(--line);font-size:14px;line-height:1.5}
+.steps b{display:block;font-size:16px;margin-bottom:6px;color:var(--ink)}
+.steps small{display:block;margin-top:10px;font-size:12px;color:var(--dim)}
+.q{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.qh{display:flex;justify-content:space-between;align-items:baseline;gap:20px;margin-bottom:14px}
+.qh span{font:400 24px/1.3 Inter,sans-serif;letter-spacing:-.02em;color:var(--ink)}
+.qh i{font-style:normal;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);white-space:nowrap}
+.q>p{max-width:760px;font-size:16px;line-height:1.65}
+.q .fig{margin-top:28px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.qh{flex-direction:column;gap:6px}}
 </style>
 </head>
 <body>
@@ -140,94 +154,90 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
   <div class="num">01 · The problem</div>
   <h2>Memories live on screens. <em>Feelings</em> don’t.</h2>
   <div class="p nw">
-    <p>We keep our memories as photos and videos, so revisiting them always means looking at a screen. But the thing that actually pulls a moment back is usually a taste or a smell.</p>
-    <p>Research backs this up. Taste and smell trigger memories more vividly than images, and people map tastes to emotions in surprisingly consistent ways: sweet feels warm, bitter feels like loss.</p>
+    <p>We keep our memories as photos and videos, so revisiting them always means looking at a screen. A photo shows who was there. It rarely brings back how the moment felt.</p>
+    <p>Research points somewhere else. Taste and smell trigger memories more vividly than images, and people map tastes to emotions in surprisingly consistent ways: sweet reads as warm, bitter as loss.</p>
   </div>
 </section>
 
 <section>
-  <div class="num">02 · My part of the problem</div>
-  <h2>The most important step happens where nobody can <em>see</em> it.</h2>
+  <div class="num">02 · What we set out to do</div>
+  <h2>Turn a story into something you can <em>taste</em>.</h2>
   <div class="p nw">
-    <p>You tell the machine a memory. Somewhere inside, an emotion becomes data, and data becomes a recipe. That middle part is the whole idea, and it’s invisible.</p>
-    <p>Six of us came from industrial design, software, research and education. Before anyone built anything, we needed one shared picture of the experience. So my question was: <b>how do you make an invisible process feel like a ritual people want to try?</b></p>
+    <p>We imagined a machine that listens to a memory, reads its emotional tone, and pours a drink that carries it. Not a picture of the past, but a sensory way back into it.</p>
+    <p>Behind it sat a bigger idea we called a liquid library: every story leaves a recipe you can pour again, even though each glass only lasts as long as the drink.</p>
   </div>
 </section>
 
 <section>
-  <div class="num">03 · Who it’s for</div>
-  <h2>Two people, two very different reasons to <em>remember</em>.</h2>
-  <div class="ppl">
-    <div class="card">
-      <div class="tag">The Keeper · she/her</div>
-      <h3>Nova</h3>
-      <q>“I want to feel that moment again, not just remember it.”</q>
-      <p>Moved from a small town to a big city and lives alone. After losing someone close, she wants a way to revisit the sounds, tastes and atmosphere of back then. She uses it alone, late at night or on anniversaries.</p>
-    </div>
-    <div class="card">
-      <div class="tag">The Connector · he/him</div>
-      <h3>Vox</h3>
-      <q>“I want memories to become something we can taste, something we can share.”</q>
-      <p>Social and energetic. He wants gatherings where friends laugh, reflect and trade stories. For him a memory is a conversation starter, and the drink is something everyone can try.</p>
-    </div>
-  </div>
-  <div class="fig two">
-    <div class="slot"><div class="ph">Persona board · Nova</div></div>
-    <div class="slot"><div class="ph">Persona board · Vox</div></div>
-  </div>
-  <div class="p nw"><p>Nova needs privacy and gentleness. Vox needs it to be fun and easy to share. Writing them down gave the team two honest answers to “how private is this?”, and the product ended up needing both.</p></div>
-</section>
-
-<section>
-  <div class="num">04 · The storyboard</div>
-  <h2>Six moments, drawn <em>before</em> anything was built.</h2>
-  <div class="p nw"><p>I drew the whole experience by hand, from the first memory to the last sip. It became the one picture all six of us could point at while we designed.</p></div>
-  <div class="fig"><div class="slot"><div class="ph">Hand-drawn storyboard · six moments</div></div></div>
-  <div class="beats">
-    <div class="beat"><div class="bt"><div class="n">1</div><h3>Recall</h3><p>It starts before the machine. Someone thinks of a moment worth revisiting.</p></div></div>
-    <div class="beat"><div class="bt"><div class="n">2</div><h3>Tell the machine</h3><p>You speak the memory out loud.</p></div></div>
-    <div class="beat"><div class="bt"><div class="n">3</div><h3>Being understood</h3><p>The system reads the emotion and themes in what you said.</p></div></div>
-    <div class="beat"><div class="bt"><div class="n">4</div><h3>A recipe forms</h3><p>The emotion becomes a mix of flavors.</p></div></div>
-    <div class="beat"><div class="bt"><div class="n">5</div><h3>The pour</h3><p>You watch your memory flow into the glass.</p></div></div>
-    <div class="beat"><div class="bt"><div class="n">6</div><h3>Taste and reflect</h3><p>Raise the glass, drink, and tell the machine how close it got.</p></div></div>
-  </div>
-  <div class="dec"><span>What drawing it showed us</span>Putting the waiting and the drinking on paper helped us decide what belonged on screen and what the body could do on its own. The pour became something you watch, and drinking became the last interaction, not another screen.</div>
-</section>
-
-<section>
-  <div class="num">05 · Visual tone</div>
-  <h2>A bar tool that’s also a <em>translator</em>.</h2>
-  <div class="p nw">
-    <p>The project had to feel like two things at once: a careful piece of technology and a warm, old ritual of sharing a drink. I carried that tension through how we showed it.</p>
-    <p>The angular, faceted look stands for the technology. The bar ritual and the Chinese name we chose together, 憶注觥籌, stand for tradition. Exposed tubes let the colors of a memory show on the way to the glass.</p>
-  </div>
-  <div class="fig two">
-    <div class="slot"><div class="ph">Design rationale slide</div></div>
-    <div class="slot"><div class="ph">Title / key visual</div></div>
+  <div class="num">03 · How we worked</div>
+  <h2>From a feeling to a working <em>machine</em>.</h2>
+  <div class="steps">
+    <div><b>Research</b>Literature on taste, smell and emotion, and related taste interfaces.<small>Abby, Riddhi</small></div>
+    <div><b>Personas</b>Who would use this, and why would they come back?<small>Brittany</small></div>
+    <div><b>Storyboard</b>Six hand-drawn moments, from memory to last sip.<small>Brittany</small></div>
+    <div><b>Build</b>Software pipeline and the physical dispenser.<small>Ariel, Xiaoyang, Junzhe</small></div>
+    <div><b>Film</b>Showing the whole experience with a real person and a real memory.<small>Brittany</small></div>
   </div>
 </section>
 
 <section>
-  <div class="num">06 · What the team built</div>
+  <div class="num">04 · Design decisions</div>
+  <h2>The questions we had to <em>answer</em>.</h2>
+
+  <div class="q">
+    <div class="qh"><span>Who is it for?</span><i>My call</i></div>
+    <p>A memory machine could be deeply private or a party trick. Instead of picking one, I wrote two personas. <b>Nova, the Keeper</b>, tells it a memory alone, late at night. <b>Vox, the Connector</b>, uses it with friends, where two people telling the same story get different drinks. Keeping both forced us to design for privacy and for play.</p>
+    <div class="fig two"><div class="slot"><div class="ph">Persona board · Nova</div></div><div class="slot"><div class="ph">Persona board · Vox</div></div></div>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span>What belongs on screen, and what belongs to the body?</span><i>My call</i></div>
+    <p>I drew the whole experience by hand: recall, tell the machine, get understood, a recipe forms, the pour, taste and reflect. Putting the waiting and the drinking on paper showed they weren’t dead time. So the pour became something you watch through exposed tubes, and drinking became the last interaction instead of another screen.</p>
+    <div class="fig"><div class="slot"><div class="ph">Hand-drawn storyboard · six moments</div></div></div>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span>Should people trust what the AI says they felt?</span><i>Team</i></div>
+    <p>A machine that reads your emotions can feel like a diagnosis. We made its reasoning visible instead: the screen shows how it read your story, the tubes show the translation, and after tasting you can tell it how close it got. That feedback shapes the next recipe.</p>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span>How does an emotion become a recipe?</span><i>Team</i></div>
+    <p>The broad emotion sets the base of the drink, and the themes in your story adjust the smaller ingredients. Unlike earlier taste interfaces that trick the senses with color, smell or electrical cues, this one changes what is actually in the glass.</p>
+  </div>
+
+  <div class="q">
+    <div class="qh"><span>What should it feel like?</span><i>My call</i></div>
+    <p>It had to feel like careful technology and an old ritual at once. The faceted body stands for the technology. The bar ritual and the name we chose together, 憶注觥籌, stand for tradition. Clear, liquid shapes carry through the deck and the film, so the whole project looks like what it does.</p>
+    <div class="fig two"><div class="slot"><div class="ph">Title / key visual</div></div><div class="slot"><div class="ph">Design rationale slide</div></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="num">05 · What we built</div>
   <h2>Your voice becomes data, and data becomes a <em>drink</em>.</h2>
   <div class="sys">
     <div><b>Listen</b>Speech turns your story into text.<small>Software · Ariel, Xiaoyang</small></div>
     <div><b>Interpret</b>An LLM reads emotion, themes and a taste profile.<small>Software · Ariel, Xiaoyang</small></div>
     <div><b>Map</b>Emotion and theme become a recipe that learns from feedback.<small>Software · Ariel, Xiaoyang</small></div>
-    <div><b>Pour</b>An Arduino drives seven pump channels.<small>Hardware · Junzhe</small></div>
+    <div><b>Pour</b>An Arduino drives seven pump channels into one glass.<small>Hardware · Junzhe</small></div>
   </div>
   <div class="fig"><div class="slot"><div class="ph">Machine photo</div></div><div class="cap">Hardware and fabrication by Junzhe (Sebastian) Guo. Interface and software by Ariel Adhidevara and Xiaoyang Wu.</div></div>
-</section>
-
-<section>
-  <div class="num">07 · The film</div>
-  <h2>Let’s behold the <em>mixology</em>.</h2>
-  <div class="p nw"><p>I directed and shot the film. The storyboard became the shot list: the same six moments, now with a real person, a real memory and a real glass.</p></div>
+  <div class="p nw" style="margin-top:56px"><p>I directed and shot the project film, following the same six moments from the storyboard.</p></div>
   <div class="fig"><div class="slot"><div class="ph">Project film embed</div></div></div>
 </section>
 
 <section>
-  <div class="num">08 · What I learned</div>
+  <div class="num">06 · Publication</div>
+  <h2>From a class project to <em>CHI</em>.</h2>
+  <div class="p nw">
+    <p>We wrote the project up as a paper and presented it as a poster at CHI Extended Abstracts ’26 in Barcelona. I’m the third author.</p>
+    <p>The paper is honest about its limits. A bitter mix can express a story accurately and still make a poor drink, and a handful of reservoirs only gives a small flavor vocabulary. Next steps are a wider set of emotions and ingredients, cross-cultural studies, and a controlled look at whether tasting really helps people remember.</p>
+  </div>
+</section>
+
+<section>
+  <div class="num">07 · What I learned</div>
   <h2>Show the part nobody can <em>see</em>.</h2>
   <div class="learn">
     <div><b>Draw it before you build it.</b>Six people from four disciplines could look at the same storyboard and talk about the same moment.</div>
