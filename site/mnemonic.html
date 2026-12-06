@@ -309,13 +309,6 @@ em,.s{text-shadow:none}
 #blx-end .sg canvas.lgx{position:absolute;left:0;top:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.2s ease;filter:drop-shadow(0 -14px 40px rgba(17,17,17,.07))}
 #blx-end .sg.lgx-on canvas.lgx{opacity:1}
 
-.pour{position:absolute;right:max(32px,calc((100vw - 1120px)/2 + 32px));bottom:24vh;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:0;cursor:pointer;font:500 12px/1 Inter,sans-serif;color:var(--ink);background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12),0 6px 20px rgba(0,0,0,.06);opacity:0;transition:opacity 1s 2s,background .25s}
-.intro.in .pour{opacity:calc(1 - var(--p)*3)}
-.pour:hover{background:rgba(255,255,255,.85)}
-.pour .pi{width:7px;height:7px;border-radius:50%;background:#141416;box-shadow:0 0 0 0 rgba(20,20,22,.35);animation:pp 2s ease-out infinite}
-.pour.on .pi{animation:none;background:#4ade80}
-@keyframes pp{0%{box-shadow:0 0 0 0 rgba(20,20,22,.35)}100%{box-shadow:0 0 0 8px rgba(20,20,22,0)}}
-@media (max-width:760px){.pour{right:20px;bottom:auto;top:84px}}
 </style>
 </head>
 <body>
@@ -327,7 +320,6 @@ em,.s{text-shadow:none}
     <div class="kick">MIT Tangible Interfaces · 2025 · CHI EA ’26</div>
     <h1>What if you could <em>taste</em> a memory?</h1>
   </div>
-  <button type="button" class="pour" aria-label="Play pouring sound"><span class="pi"></span>Tap to hear the pour</button>
   <div class="cue" aria-hidden="true">Scroll</div>
 </section>
 
@@ -533,36 +525,6 @@ new IntersectionObserver(function(es){vis=es[0].isIntersecting;if(vis&&!raf)raf=
 var sg=document.querySelector('#blx-end .sg');if(sg&&!sg.dataset.lgx)go(sg);
 })();
 </script>
-<script>
-/* Synthesized pour (Web Audio, no recording): a liquid stream, glugs, and a soft settle. Plays only after a user gesture. */
-(function(){
-var btn=document.querySelector('.pour'),played=false,ctx;
-function noise(c,sec){var n=c.sampleRate*sec,b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;var s=c.createBufferSource();s.buffer=b;return s}
-function pour(){
-  if(played)return;played=true;
-  try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-  var c=ctx,t=c.currentTime+.05,D=2.6,out=c.createGain();out.gain.value=.55;out.connect(c.destination);
-  // stream: noise through a wobbling bandpass
-  var s=noise(c,D+.5),bp=c.createBiquadFilter(),lp=c.createBiquadFilter(),g=c.createGain();
-  bp.type='bandpass';bp.Q.value=1.4;lp.type='lowpass';lp.frequency.value=4200;
-  bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(1500,t+D*.6);bp.frequency.linearRampToValueAtTime(2300,t+D);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.32,t+.18);g.gain.setValueAtTime(.32,t+D-.5);g.gain.exponentialRampToValueAtTime(.001,t+D+.3);
-  var lfo=c.createOscillator(),lg=c.createGain();lfo.frequency.value=13;lg.gain.value=260;lfo.connect(lg);lg.connect(bp.frequency);lfo.start(t);lfo.stop(t+D+.4);
-  s.connect(bp);bp.connect(lp);lp.connect(g);g.connect(out);s.start(t);s.stop(t+D+.4);
-  // glugs and bubbles: short rising sine chirps, pitch climbs as the glass fills
-  for(var k=0;k<34;k++){var at=t+.12+Math.random()*D,prog=(at-t)/D,f0=380+prog*700+Math.random()*160,o=c.createOscillator(),og=c.createGain(),len=.025+Math.random()*.05;
-    o.type='sine';o.frequency.setValueAtTime(f0,at);o.frequency.exponentialRampToValueAtTime(f0*1.9,at+len);
-    og.gain.setValueAtTime(0,at);og.gain.linearRampToValueAtTime(.09+Math.random()*.06,at+.006);og.gain.exponentialRampToValueAtTime(.001,at+len);
-    o.connect(og);og.connect(out);o.start(at);o.stop(at+len+.02)}
-  // settle: a few fizz pops after the stream stops
-  for(var j=0;j<14;j++){var a2=t+D-.1+Math.random()*1.1,o2=c.createOscillator(),g2=c.createGain();o2.type='sine';o2.frequency.value=1800+Math.random()*1600;
-    g2.gain.setValueAtTime(.04,a2);g2.gain.exponentialRampToValueAtTime(.001,a2+.03);o2.connect(g2);g2.connect(out);o2.start(a2);o2.stop(a2+.05)}
-  if(btn){btn.classList.add('on');btn.lastChild.nodeValue='Pouring…';setTimeout(function(){btn.style.display='none'},(D+1.6)*1000)}
-}
-if(btn)btn.addEventListener('click',function(e){e.stopPropagation();pour()});
-var intro=document.querySelector('.intro');if(intro)intro.addEventListener('pointerdown',pour,{once:true});
-addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')pour()},{once:true});
-})();
-</script>
+
 </body>
 </html>
