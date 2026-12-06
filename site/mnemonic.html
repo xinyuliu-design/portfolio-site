@@ -21,7 +21,7 @@ b,strong{font-weight:400;color:var(--ink);text-shadow:var(--glow)}
 
 /* hero */
 .hero{padding:150px 0 40px}
-.kick{font-size:13px;letter-spacing:.02em;color:var(--dim);margin-bottom:22px}
+.kick{font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink);margin-bottom:22px}
 h1{font:300 clamp(44px,6.4vw,92px)/1.02 Inter,sans-serif;letter-spacing:-.045em;color:var(--ink)}
 h1 em{font-size:1.06em}
 .lede{margin-top:26px;font-size:clamp(20px,2vw,26px);line-height:1.4;color:var(--mid);max-width:760px}
@@ -174,6 +174,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .slot.wh.anim.play img{animation:flowr 3.6s cubic-bezier(.4,0,.2,1) forwards}
 .slot.wh.anim.play.long img{animation-duration:4.6s}
 @keyframes flowr{0%{--r:-12%}18%{--r:22%}28%{--r:22%}44%{--r:48%}54%{--r:48%}70%{--r:74%}80%{--r:74%}100%{--r:110%}}
+.fig.film video{width:100%;display:block;background:#000;aspect-ratio:16/9}.oc a.ocl{display:block;border-radius:14px;padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line);background:rgba(255,255,255,.4);font-size:14px;line-height:1.55;color:var(--mid);text-decoration:none;transition:background .3s}.oc a.ocl:hover{background:rgba(255,255,255,.75)}.oc a.ocl b{display:block;font-weight:500;font-size:16px;margin-bottom:6px;color:var(--ink)}
 .slot.wh{background:transparent!important;padding:3.5% 4%;border-radius:16px!important;box-shadow:inset 0 0 0 1px #b9bab5!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
 .back{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);color:var(--mid)}
 .card{background:rgba(255,255,255,.55)}
@@ -347,7 +348,6 @@ em,.s{text-shadow:none}
     <div class="kick">MIT Tangible Interfaces · 2025 · CHI EA ’26</div>
     <h1>What if <em>you</em> could <em>taste</em> a memory?</h1>
   </div>
-  <div class="cue" aria-hidden="true">Scroll</div>
 </section>
 
 <header class="w hero">
@@ -370,8 +370,9 @@ em,.s{text-shadow:none}
   <div class="oc">
     <div><b>Working prototype</b>Speak a memory, seven pumps pour it.</div>
     <div><b>CHI EA ’26</b>Poster, Barcelona.</div>
-    <div><b>Project film</b>Directed and shot by me.</div>
+    <a href="#film" class="ocl"><b>Project film ↓</b>Directed and shot by me.</a>
   </div>
+  <div class="fig film" id="film"><div class="slot auto"><video controls playsinline preload="none" poster="mnemonic/film-poster.jpg"><source src="mnemonic/film.mp4" type="video/mp4"></video></div><div class="cap">Project film, 1:33. Directed and shot by me.</div></div>
   <div class="fig"><div class="slot auto"><img src="mnemonic/in-use.jpg" alt="Four moments of use: telling the machine, reading the screen, the pour, rating the drink" loading="lazy"></div><div class="cap">a · Tell it a memory&nbsp;&nbsp; b · It reads the emotion&nbsp;&nbsp; c · The pour&nbsp;&nbsp; d · Rate how close it got</div></div>
   <div class="pubw">
     <div class="pub">
