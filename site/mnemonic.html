@@ -282,6 +282,20 @@ em,.s{text-shadow:none}
 @keyframes blxDot{0%{box-shadow:0 0 0 0 rgba(74,222,128,.55)}100%{box-shadow:0 0 0 6px rgba(74,222,128,0)}}
 @media (max-width:1000px){#blx-end{width:calc(100% - 40px)}#blx-end .cds{grid-template-columns:1fr}#blx-end .ft{grid-template-columns:1fr}#blx-end .clk{text-align:left}}
 
+.pubw{margin:40px 0 0;max-width:980px}
+.pub{display:flex;align-items:center;gap:32px;padding:30px 32px;border-radius:20px;background:#141416;color:#f2f2ef;text-decoration:none;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.pub:hover{transform:translateY(-3px);box-shadow:0 18px 40px -18px rgba(0,0,0,.45)}
+.pub .pl{flex:1;display:flex;flex-direction:column;gap:10px;min-width:0}
+.pub .pk{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.pub .pt{font:300 clamp(22px,2.4vw,30px)/1.2 Inter,sans-serif;letter-spacing:-.02em}
+.pub .pt em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;color:#f2f2ef!important;-webkit-text-fill-color:#f2f2ef!important;background:none!important;opacity:1!important}
+.pub .pa{font:400 13px/1.5 Inter,sans-serif;color:rgba(255,255,255,.5)}.pub .pa b{color:#fff;font-weight:500}
+.pub .go{display:flex;align-items:center;gap:12px;font:500 13px/1 Inter,sans-serif;white-space:nowrap}
+.pub .go i{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#f2f2ef;color:#141416;font-style:normal;font-size:20px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pub:hover .go i{transform:rotate(45deg) scale(1.06)}
+.pubw .cp{margin:12px 0 0 4px;font:500 12px/1 Inter,sans-serif;padding:0;border:0;background:none;color:var(--dim);cursor:pointer;border-bottom:1px solid transparent}
+.pubw .cp:hover{color:var(--ink);border-color:var(--ink)}
+@media (max-width:700px){.pub{flex-direction:column;align-items:flex-start;gap:22px;padding:24px}}
 .cite{margin:32px 0 8px;padding:26px 28px;border-radius:16px;background:rgba(255,255,255,.45);box-shadow:inset 0 0 0 1px var(--line);max-width:860px}
 .cite figcaption{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
 .cite blockquote{margin:0;font:400 16px/1.65 Inter,sans-serif;color:var(--mid)}
@@ -350,11 +364,13 @@ em,.s{text-shadow:none}
     <div><b>Project film</b>Directed and shot by me.</div>
   </div>
   <div class="fig"><div class="slot auto"><img src="mnemonic/in-use.jpg" alt="Four moments of use: telling the machine, reading the screen, the pour, rating the drink" loading="lazy"></div><div class="cap">a · Tell it a memory&nbsp;&nbsp; b · It reads the emotion&nbsp;&nbsp; c · The pour&nbsp;&nbsp; d · Rate how close it got</div></div>
-  <figure class="cite">
-    <figcaption>Publication</figcaption>
-    <blockquote>Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, <b>Xinyu Liu</b>, Sicen Wan and Hiroshi Ishii. 2026. <i>Mnemonic Mixology: Data Physicalization of Personal Memories.</i> In CHI Extended Abstracts ’26, April 13–17, 2026, Barcelona, Spain.</blockquote>
-    <div class="ca"><a href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">Read the paper <span>↗</span></a><button type="button" class="cp">Copy citation</button><span class="doi">doi.org/10.1145/3772363.3798477</span></div>
-  </figure>
+  <div class="pubw">
+    <a class="pub" href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">
+      <span class="pl"><span class="pk">Published · CHI EA ’26 · Barcelona</span><span class="pt">Mnemonic Mixology: <em>Data Physicalization of Personal Memories</em></span><span class="pa">Guo, Wu, Adhidevara, Kasar, <b>Liu</b>, Wan, Ishii</span></span>
+      <span class="go"><span>Read the paper</span><i aria-hidden="true">↗</i></span>
+    </a>
+    <button type="button" class="cp" data-cite="Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, Xinyu Liu, Sicen Wan and Hiroshi Ishii. 2026. Mnemonic Mixology: Data Physicalization of Personal Memories. In CHI Extended Abstracts ’26, April 13–17, 2026, Barcelona, Spain. https://doi.org/10.1145/3772363.3798477">Copy citation</button>
+  </div>
 </section>
 
 <section>
@@ -495,7 +511,7 @@ em,.s{text-shadow:none}
 <script>(function(){var i=document.querySelector(".intro");if(!i)return;requestAnimationFrame(function(){i.classList.add("in")});addEventListener("scroll",function(){var p=Math.min(1,scrollY/(innerHeight*.8));i.style.setProperty("--p",p)},{passive:true})})()</script>
 <script>(function(){var n=document.querySelector('#bl-hdr .tabs');if(!n)return;var on=n.querySelector('.tab.on'),ind=n.querySelector('.ind');function p(){if(on&&ind){ind.style.left=on.offsetLeft+'px';ind.style.width=on.offsetWidth+'px';ind.style.opacity=1}}p();addEventListener('resize',p);var l=n.querySelector('.lab');if(l)l.addEventListener('click',function(e){e.preventDefault();l.classList.add('show');setTimeout(function(){l.classList.remove('show')},1600)})})()</script>
 <script>(function(){var c=document.querySelector('#blx-end .clk'),b=document.querySelector('#blx-end .top');function tick(){if(c)c.textContent='New York · '+new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit',timeZone:'America/New_York'})}tick();setInterval(tick,20000);if(b)b.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})})})()</script>
-<script>(function(){var b=document.querySelector('.cite .cp');if(!b)return;b.addEventListener('click',function(){var q=document.querySelector('.cite blockquote').innerText+' https://doi.org/10.1145/3772363.3798477';try{navigator.clipboard.writeText(q).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy citation'},1600)})}catch(e){}})})()</script>
+<script>(function(){var b=document.querySelector('.pubw .cp');if(!b)return;b.addEventListener('click',function(){var q=b.dataset.cite;try{navigator.clipboard.writeText(q).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent='Copy citation'},1600)})}catch(e){}})})()</script>
 <script>
 (function(){
 var TX='https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/';
