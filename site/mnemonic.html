@@ -85,7 +85,7 @@ h2 em{font-size:1.08em}
 .learn div b{display:block;font-size:19px;margin-bottom:8px}
 
 /* credits */
-.credits{margin:140px 0 0;padding:40px 0 120px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:28px}
+.credits{margin:100px 0 0;padding:40px 0 20px;border-top:1px solid var(--line);display:grid;grid-template-columns:200px 1fr;gap:28px}
 .credits h4{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--dim);font-weight:400}
 .credits dl{display:grid;grid-template-columns:260px 1fr;row-gap:10px;font-size:15px}
 .credits dt{color:var(--ink)}.credits dd{margin:0;color:var(--mid)}.credits dt:last-of-type,.credits dt:last-of-type+dd{font-weight:500;color:var(--ink)}
@@ -155,7 +155,21 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .fig video{width:100%;display:block;background:#000}
 @media (max-width:760px){.fig.vids{grid-template-columns:1fr}}
 .fig.trio{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:12px;align-items:stretch}.fig.trio .slot{aspect-ratio:auto;height:100%}.fig.trio img{width:100%;height:100%;object-fit:cover;display:block;aspect-ratio:3/2.4}@media (max-width:760px){.fig.trio{grid-template-columns:1fr}}
-.slot.wh{background:transparent!important;padding:0;border-radius:0;box-shadow:none!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
+.endph{margin-top:120px}
+.pstack{position:relative;height:clamp(300px,33vw,460px);margin:0 auto}
+.pstack .ph{position:absolute;top:50%;left:50%;width:34%;margin:0;padding:10px 10px 38px;background:#fbfbf8;border-radius:4px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 18px 40px -16px rgba(0,0,0,.28);transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s;cursor:zoom-in}
+.pstack .ph img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}
+.pstack .ph figcaption{position:absolute;left:14px;bottom:11px;font:400 italic 15px/1 'Instrument Serif',serif;color:#55575c}
+.pstack .p1{transform:translate(-143%,-48%) rotate(-4deg);z-index:1}
+.pstack .p3{transform:translate(43%,-46%) rotate(4deg);z-index:1}
+.pstack .p2{width:37%;transform:translate(-50%,-53%) rotate(-1deg);z-index:2}
+.pstack .ph:hover{z-index:5;box-shadow:0 2px 4px rgba(0,0,0,.08),0 30px 60px -20px rgba(0,0,0,.35)}
+.pstack .p1:hover{transform:translate(-140%,-52%) rotate(-1deg) scale(1.08)}
+.pstack .p3:hover{transform:translate(40%,-50%) rotate(1deg) scale(1.08)}
+.pstack .p2:hover{transform:translate(-50%,-56%) rotate(0deg) scale(1.04)}
+.endph .cap{text-align:center;margin-top:18px}
+@media (max-width:760px){.pstack{height:auto;display:grid;gap:18px}.pstack .ph{position:relative;top:auto;left:auto;width:auto;transform:none!important}.pstack .p2{order:-1}}
+.slot.wh{background:transparent!important;padding:3.5% 4%;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
 .back{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);color:var(--mid)}
 .card{background:rgba(255,255,255,.55)}
 .pg>div,.steps div,.sys div,.oc div,.dec{background:rgba(255,255,255,.4)}
@@ -261,7 +275,7 @@ b,strong{font-weight:500;text-shadow:none}
 em,.s{text-shadow:none}
 
 /* project-page end block, light variant (matches site) */
-#blx-end{width:calc(100% - 80px);max-width:1160px;margin:140px auto 0;--ink:#111;--mut:rgba(17,17,17,.5);--hair:rgba(17,17,17,.14);--st:17,17,17;font-family:Inter,system-ui,sans-serif}
+#blx-end{width:calc(100% - 80px);max-width:1160px;margin:20px auto 0;--ink:#111;--mut:rgba(17,17,17,.5);--hair:rgba(17,17,17,.14);--st:17,17,17;font-family:Inter,system-ui,sans-serif}
 #blx-end .hd{display:flex;align-items:center;justify-content:space-between;padding-bottom:18px;margin-bottom:36px;border-bottom:1px solid var(--hair)}
 #blx-end .hd h3{margin:0;font:italic 400 34px/1 'Instrument Serif',Georgia,serif;color:var(--ink);letter-spacing:-.01em}
 #blx-end .top{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;color:#333;font:400 14px/1 Inter,sans-serif;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.5));box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14),0 4px 14px rgba(0,0,0,.08)}
@@ -473,7 +487,11 @@ em,.s{text-shadow:none}
   </div>
 </section>
 
-<div class="endph" style="margin-top:120px"><div class="fig trio"><div class="slot"><img style="object-position:12% 50%" src="mnemonic/review-1.jpg" alt="Presenting at the final review, with the title slide on screen" loading="lazy"></div><div class="slot"><img src="mnemonic/final-review.jpg" alt="The team with Professor Hiroshi Ishii, holding the dispenser and raising glasses" loading="lazy"></div><div class="slot"><img style="object-position:18% 50%" src="mnemonic/review-2.jpg" alt="The team in front of the title slide at the final review" loading="lazy"></div></div><div class="cap">Final review, MAS.834 Tangible Interfaces, MIT Media Lab, with Prof. Hiroshi Ishii.</div></div>
+<div class="endph"><div class="pstack">
+  <figure class="ph p1"><img src="mnemonic/review-1.jpg" alt="Presenting at the final review, with the title slide on screen" loading="lazy"><figcaption>The pitch</figcaption></figure>
+  <figure class="ph p3"><img src="mnemonic/review-2.jpg" alt="The team in front of the title slide at the final review" loading="lazy"><figcaption>After the demo</figcaption></figure>
+  <figure class="ph p2"><img src="mnemonic/final-review.jpg" alt="The team with Professor Hiroshi Ishii, holding the dispenser and raising glasses" loading="lazy"><figcaption>Cheers, with Prof. Ishii</figcaption></figure>
+</div><div class="cap">Final review, MAS.834 Tangible Interfaces, MIT Media Lab.</div></div>
 <div class="credits">
   <h4>Credits</h4>
   <dl>
