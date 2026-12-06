@@ -469,6 +469,23 @@ em,.s{text-shadow:none}
 .why .bt{margin:0;font-size:clamp(17px,1.4vw,19px);line-height:1.55;color:var(--mid);max-width:720px}
 .hero .cover{margin-top:40px}
 @media (max-width:760px){.why .wr{grid-template-columns:1fr;gap:10px}}
+</style><style id="blx-jk">
+.intro .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.intro .cta a{display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px;border-radius:999px;font:500 14px/1 Inter,sans-serif;text-decoration:none;transition:transform .3s cubic-bezier(.2,.7,.2,1),background .3s,box-shadow .3s}
+.intro .cta .b1{background:#141416;color:#f4f4f1}.intro .cta .b1 i{font-style:normal;font-size:10px}
+.intro .cta .b2{color:#141416;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14),inset 0 1px 0 rgba(255,255,255,.8)}
+.intro .cta a:hover{transform:translateY(-1px)}.intro .cta .b2:hover{background:rgba(255,255,255,.8)}
+.made{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.made .lb{font:500 11px/1.4 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.made nav{display:flex;flex-wrap:wrap;gap:8px}
+.made a{font:400 14px/1 Inter,sans-serif;color:var(--ink);text-decoration:none;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.1);transition:background .25s,box-shadow .25s}
+.made a:hover{background:#fff;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18),0 4px 12px -6px rgba(0,0,0,.2)}
+.made a::after{content:" ↓";color:var(--dim)}
+.rpl{position:absolute;right:12px;top:12px;z-index:3;width:30px;height:30px;border:0;border-radius:50%;display:grid;place-items:center;font:400 15px/1 Inter,sans-serif;color:#141416;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.14);cursor:pointer;opacity:0;transition:opacity .3s,transform .4s}
+.slot.wh:hover .rpl,.dk:hover .rpl{opacity:1}.rpl:hover{transform:rotate(-180deg)}
+.dk{position:relative}.dk>.rpl{top:-44px;right:0}
+.slot.wh{position:relative}
+@media (max-width:760px){.made{grid-template-columns:1fr;gap:10px}.rpl{opacity:1}}
 </style><style id="blx-polish">
 /* pill: milky frosted glass, white raised indicator */
 #bl-hdr .pill.tabs{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(246,246,242,.55))!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;backdrop-filter:blur(22px) saturate(1.6)!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.04),0 10px 28px -14px rgba(20,20,22,.22)!important}
@@ -490,6 +507,7 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
   <div class="w intro-in">
     <div class="kick">MIT Tangible Interfaces · 2025 · CHI EA ’26</div>
     <h1>What if <em>you</em> could <em>taste</em> a memory?</h1>
+    <div class="cta"><a href="#film" class="b1"><i>▶</i>Watch the film</a><a href="https://freight.cargo.site/m/R3239999202461460941565076260485/Mnemonic-Mixology-Paper.pdf" target="_blank" rel="noopener" class="b2">Read the CHI paper ↗</a></div>
   </div>
 </section>
 
@@ -507,6 +525,7 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
     <div><dt>Context</dt><dd>MIT Tangible Interfaces<span>Sep 2025 – Jan 2026 · 5 months</span></dd></div>
     <div><dt>Outcome</dt><dd><a class="tocred" href="https://dl.acm.org/doi/10.1145/3772363.3798477" target="_blank" rel="noopener">CHI EA ’26 poster ↗</a><span>Barcelona · April 13–17, 2026</span></dd></div>
   </dl>
+  <div class="made"><span class="lb">What I made</span><nav><a href="#m-personas">Personas</a><a href="#m-story">Storyboard</a><a href="#m-visual">Key visuals</a><a href="#film">Project film</a><a href="#m-figs">Paper figures</a></nav></div>
 </header>
 
 <main class="w">
@@ -554,18 +573,18 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
   <div class="num">02 · Design research</div>
   <h2>Two people, six <em>moments</em>.</h2>
   <div class="part">
-    <h3 class="ph3">Who it’s for</h3>
+    <h3 class="ph3" id="m-personas">Who it’s for</h3>
     <div class="p nw"><p><b>Why would someone come back?</b> <b>Nova</b> pours a memory alone at night. <b>Vox</b> shares one with friends.</p></div>
     <div class="fig two"><div class="slot"><img src="mnemonic/slide-10.jpg" alt="Persona board for Nova, the Keeper" loading="lazy"></div><div class="slot"><img src="mnemonic/slide-11.jpg" alt="Persona board for Vox, the Connector" loading="lazy"></div></div>
   </div>
   <div class="part">
-    <h3 class="ph3">Six moments</h3>
+    <h3 class="ph3" id="m-story">Six moments</h3>
     <div class="p nw"><p>The script the team built to, drawn before any hardware.</p></div>
     <div class="fig sb"><figure><div class="slot sbf"><img src="mnemonic/story-1.jpg" alt="Storyboard frame 1: Recall" loading="lazy"></div></figure><figure><div class="slot sbf"><img src="mnemonic/story-2.jpg" alt="Storyboard frame 2: Tell the machine" loading="lazy"></div></figure><figure><div class="slot sbf"><img src="mnemonic/story-3.jpg" alt="Storyboard frame 3: Being understood" loading="lazy"></div></figure><figure><div class="slot sbf"><img src="mnemonic/story-4.jpg" alt="Storyboard frame 4: A recipe forms" loading="lazy"></div></figure><figure><div class="slot sbf"><img src="mnemonic/story-5.jpg" alt="Storyboard frame 5: The pour" loading="lazy"></div></figure><figure><div class="slot sbf"><img src="mnemonic/story-6.jpg" alt="Storyboard frame 6: Taste and reflect" loading="lazy"></div></figure></div>
     <p class="link-note">The same moments, in real use, are at the top of this page.</p>
   </div>
   <div class="part">
-    <h3 class="ph3">Visual direction</h3>
+    <h3 class="ph3" id="m-visual">Visual direction</h3>
     <div class="p nw"><p><b>Memory as liquid:</b> clear, shapeless, a little distorted. I set this look for the deck and the film, including the opening image of this page.</p></div>
     <div class="fig vdrow"><div class="slot"><img src="mnemonic/visual-4.jpg" alt="Portrait behind liquid shapes" loading="lazy"></div><div class="slot"><img src="mnemonic/slide-01.jpg" alt="Title slide with the name 憶注觥籌 and clear liquid shapes" loading="lazy"></div><div class="slot"><img src="mnemonic/visual-3.jpg" alt="Key visual variation: two people behind liquid shapes" loading="lazy"></div></div>
   </div>
@@ -587,7 +606,7 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
   <div class="num">04 · Solution</div>
   <h2>Your voice becomes data, and data becomes a <em>drink</em>.</h2>
   <div class="p nw"><p>A loop between software and hardware, built by the team.</p></div>
-  <div class="fig"><div class="slot auto wh"><img src="mnemonic/fig-overview.png" alt="System overview: voice input, inference, the pour, tasting and feedback" loading="lazy"></div></div>
+  <div class="fig" id="m-figs"><div class="slot auto wh"><img src="mnemonic/fig-overview.png" alt="System overview: voice input, inference, the pour, tasting and feedback" loading="lazy"></div></div>
   <div class="fig"><div class="slot auto wh"><img src="mnemonic/fig-system.png" alt="System diagram: voice input, speech to text, language model, flavor profile, Arduino and seven pumps, front end, and the feedback loop" loading="lazy"></div></div>
 
   <div class="part">
@@ -685,5 +704,7 @@ var sg=document.querySelector('#blx-end .sg');if(sg&&!sg.dataset.lgx)go(sg);
 })();
 </script>
 
-<script>(function(){var r=document.querySelectorAll('.dkr');if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.6});r.forEach(function(e){o.observe(e)})})();</script></body>
+<script>(function(){var r=document.querySelectorAll('.dkr');if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.6});r.forEach(function(e){o.observe(e)})})();</script><script>(function(){function btn(host,fn){var b=document.createElement('button');b.type='button';b.className='rpl';b.setAttribute('aria-label','Replay animation');b.textContent='↻';b.addEventListener('click',function(e){e.preventDefault();fn()});host.appendChild(b)}
+document.querySelectorAll('.slot.wh').forEach(function(sl){btn(sl,function(){sl.classList.remove('play');void sl.offsetWidth;sl.classList.add('play')})});
+var dk=document.querySelector('.dk');if(dk)btn(dk,function(){var r=dk.querySelectorAll('.dkr');r.forEach(function(e){e.classList.remove('in')});setTimeout(function(){r.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},i*120)})},350)});})();</script></body>
 </html>
