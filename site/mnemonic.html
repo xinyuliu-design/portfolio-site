@@ -411,6 +411,20 @@ em,.s{text-shadow:none}
 .dtab .dr b{font-size:17px;letter-spacing:-.01em}
 .fig.vids figcaption.vc{margin-top:12px;font-size:13px;line-height:1.45;color:var(--dim)}
 .fig.vids figcaption.vc b{display:block;font:400 italic 19px/1.2 'Instrument Serif',serif;color:var(--ink);margin-bottom:3px;text-shadow:none}
+</style><style id="blx-cr2">
+.credits.cr2{border-top:0;padding-top:0}.cr2 h4{padding-top:16px}
+.cr2 .crl{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.cr2 .crl li{display:grid;grid-template-columns:240px 1fr auto;gap:24px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px;transition:background .25s}
+.cr2 .crl .n{color:var(--ink)}
+.cr2 .crl .r{color:var(--mid)}
+.cr2 .crl .sc{font:500 11px/1 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.cr2 .crl li.me .n,.cr2 .crl li.me .r{color:var(--ink);font-weight:500}
+.cr2 .crl li.me .n{background:linear-gradient(transparent 62%,rgba(20,20,22,.1) 62%);padding:0 2px;margin-left:-2px;justify-self:start}
+.cr2 .adv{margin:22px 0 0;font-size:14px;color:var(--mid)}.cr2 .adv b{font-weight:500;color:var(--ink);text-shadow:none}
+.cr2 .cfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin:10px 0 0;font-size:14px;color:var(--dim)}
+.cr2 .cfoot b{font-weight:500;color:var(--ink);text-shadow:none}
+.cr2 .cfoot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line);transition:border-color .2s}.cr2 .cfoot a:hover{border-color:var(--ink)}
+@media (max-width:760px){.cr2 .crl li{grid-template-columns:1fr auto;gap:4px 16px}.cr2 .crl .r{grid-column:1/2;grid-row:2}.cr2 .crl .sc{grid-row:1/3;align-self:center}}
 </style><style id="blx-polish">
 /* pill: milky frosted glass, white raised indicator */
 #bl-hdr .pill.tabs{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(246,246,242,.55))!important;-webkit-backdrop-filter:blur(22px) saturate(1.6)!important;backdrop-filter:blur(22px) saturate(1.6)!important;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.9),0 1px 2px rgba(0,0,0,.04),0 10px 28px -14px rgba(20,20,22,.22)!important}
@@ -568,17 +582,13 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
   <figure class="pl p2"><img src="mnemonic/final-review.jpg" alt="The team with Professor Hiroshi Ishii, holding the dispenser and raising glasses" loading="lazy"><figcaption>Cheers, with Prof. Ishii</figcaption></figure>
   <figure class="pl p3"><img src="mnemonic/review-2.jpg" alt="The team in front of the title slide at the final review" loading="lazy"><figcaption>After the demo</figcaption></figure>
 </div><div class="cap">Final review, MAS.834 Tangible Interfaces, MIT Media Lab.</div></div>
-<div class="credits" id="credits">
+<div class="credits cr2" id="credits">
   <h4>Credits</h4>
-  <dl>
-    <dt>Junzhe (Sebastian) Guo</dt><dd>Industrial Design &amp; Circuit · Harvard GSD</dd>
-    <dt>Ariel Adhidevara</dt><dd>Software &amp; Interaction Design · Harvard GSD</dd>
-    <dt>Xiaoyang Wu</dt><dd>Software &amp; Programming · Harvard GSD</dd>
-    <dt>Riddhi Kasar</dt><dd>Research &amp; Ideation · Harvard GSD</dd>
-    <dt>Sicen (Abby) Wan</dt><dd>Literature Review · Harvard GSE</dd>
-    <dt>Xinyu (Brittany) Liu</dt><dd>Visual Storytelling &amp; UX Design · Harvard GSE</dd>
-    <div class="foot"><b>CHI Extended Abstracts ’26</b> · Barcelona, Spain · April 13–17, 2026<br>Junzhe Guo, Xiaoyang Wu, Ariel Adhidevara, Riddhi Kasar, Xinyu Liu, Sicen Wan and Hiroshi Ishii.<br><a href="https://freight.cargo.site/m/R3239999202461460941565076260485/Mnemonic-Mixology-Paper.pdf" target="_blank" rel="noopener">Read full paper · PDF ↗</a>&nbsp;&nbsp;&nbsp;<a href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">ACM publication ↗</a></div>
-  </dl>
+  <div>
+    <ul class="crl"><li><span class="n">Junzhe (Sebastian) Guo</span><span class="r">Industrial Design &amp; Circuit</span><span class="sc">Harvard GSD</span></li><li><span class="n">Ariel Adhidevara</span><span class="r">Software &amp; Interaction Design</span><span class="sc">Harvard GSD</span></li><li><span class="n">Xiaoyang Wu</span><span class="r">Software &amp; Programming</span><span class="sc">Harvard GSD</span></li><li><span class="n">Riddhi Kasar</span><span class="r">Research &amp; Ideation</span><span class="sc">Harvard GSD</span></li><li><span class="n">Sicen (Abby) Wan</span><span class="r">Literature Review</span><span class="sc">Harvard GSE</span></li><li class="me"><span class="n">Xinyu (Brittany) Liu</span><span class="r">Visual Storytelling &amp; UX Design</span><span class="sc">Harvard GSE</span></li></ul>
+    <p class="adv">Advised by <b>Prof. Hiroshi Ishii</b>, MIT Media Lab</p>
+    <p class="cfoot"><span>Published at <b>CHI EA ’26</b> · Barcelona</span><a href="https://freight.cargo.site/m/R3239999202461460941565076260485/Mnemonic-Mixology-Paper.pdf" target="_blank" rel="noopener">Paper PDF ↗</a><a href="https://doi.org/10.1145/3772363.3798477" target="_blank" rel="noopener">ACM ↗</a></p>
+  </div>
 </div>
 
 </main>
