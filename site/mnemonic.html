@@ -197,6 +197,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .toc a::before{content:"";width:7px;height:7px;border-radius:999px;background:currentColor;opacity:.55;transition:width .35s cubic-bezier(.2,.7,.2,1),opacity .3s}
 .toc a:hover{color:var(--ink)}
 .toc a.act{color:var(--ink)}.toc a.act::before{width:24px;opacity:1}
+.toc a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}.toc a.act span,.toc:hover a span{opacity:1;transform:none}.toc:hover{background:linear-gradient(90deg,var(--bg) 70%,transparent);}
 @media (max-width:1180px){.toc{display:none}}
 .tocred{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.tocred:hover{border-color:var(--ink)}#credits{scroll-margin-top:100px}
 .credits .foot{line-height:1.8}.credits .foot b{font-weight:500;color:var(--ink)}.credits .foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.credits .foot a:hover{border-color:var(--ink)}
@@ -390,7 +391,7 @@ em,.s{text-shadow:none}
 <main class="w">
 
 <nav class="toc" aria-label="On this page">
-  <a href="#s-outcome">Outcome</a><a href="#s-problem">Problem</a><a href="#s-research">Research</a><a href="#s-decisions">Decisions</a><a href="#s-solution">Solution</a><a href="#s-reflection">Reflection</a>
+  <a href="#s-outcome"><span>Outcome</span></a><a href="#s-problem"><span>Problem</span></a><a href="#s-research"><span>Research</span></a><a href="#s-decisions"><span>Decisions</span></a><a href="#s-solution"><span>Solution</span></a><a href="#s-reflection"><span>Reflection</span></a>
 </nav>
 <section class="outcome" id="s-outcome">
   <div class="num">The outcome</div>
