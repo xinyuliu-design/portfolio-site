@@ -11,16 +11,16 @@ var FS=[
 ' d=smin(d,length(q-vec3(M*vec2(1.6*A,1.),.25))-.22,.45);',
 ' return d;}',
 'vec3 nor(vec3 q){vec2 e=vec2(.0015,0.);return normalize(vec3(map(q+e.xyy)-map(q-e.xyy),map(q+e.yxy)-map(q-e.yxy),map(q+e.yyx)-map(q-e.yyx)));}',
-"vec3 env(vec3 d){vec3 hi=vec3(.95,.95,.935);vec3 c=mix(vec3(.04,.04,.045),hi,smoothstep(-.32,-.12,d.y));",
-" c*=1.-.93*smoothstep(.80,.86,dot(d,normalize(vec3(1.,.15,.2))));",
-" c*=1.-.9*smoothstep(.84,.9,dot(d,normalize(vec3(-1.,.25,.1))));",
+"vec3 env(vec3 d){vec3 hi=vec3(.95,.95,.935);vec3 c=mix(vec3(.62,.62,.61),hi,smoothstep(-.32,-.05,d.y));",
+" c*=1.-.18*smoothstep(.80,.86,dot(d,normalize(vec3(1.,.15,.2))));",
+" c*=1.-.15*smoothstep(.84,.9,dot(d,normalize(vec3(-1.,.25,.1))));",
 " c+=vec3(1.)*smoothstep(.93,.97,dot(d,normalize(vec3(-.35,.75,.6))))*.7;return c;}",
 'void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,0.,4.),rd=normalize(vec3(uv,-1.6));',
 ' float t=0.;float hit=0.;for(int i=0;i<72;i++){vec3 q=ro+rd*t;float d=map(q);if(d<.001){hit=1.;break;}t+=d;if(t>7.)break;}',
 ' vec3 bg=vec3(.918,.918,.902)-vec3(.03)*length(uv);vec3 col=bg;',
 ' if(hit>.5){vec3 q=ro+rd*t;vec3 n=nor(q);float fr=pow(1.-max(dot(n,-rd),0.),3.);',
 '  vec3 rl=env(reflect(rd,n));vec3 rf=env(refract(rd,n,.75));',
-'  vec3 rb=env(refract(rd,n,.86));float f2=pow(1.-max(dot(n,-rd),0.),3.2);col=mix(mix(bg,rb,.42),rl,.02+.98*f2);col=mix(col,bg*1.02,.12*(1.-f2));float fz=1.-max(dot(n,-rd),0.);col*=1.-.55*smoothstep(.82,.97,fz);col+=vec3(.06)*smoothstep(.55,.75,fz)*(1.-smoothstep(.8,.9,fz));col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),80.)*.8;}',
+'  vec3 rb=env(refract(rd,n,.86));float f2=pow(1.-max(dot(n,-rd),0.),3.2);col=mix(mix(bg,rb,.28),rl,.03+.68*f2);col=mix(col,bg*1.02,.12*(1.-f2));float fz=1.-max(dot(n,-rd),0.);col+=vec3(.10)*smoothstep(.6,.95,fz);col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),80.)*.8;}',
 ' col=clamp(col,0.,1.);gl_FragColor=vec4(col,1.);}'
 ].join('\n');
 function init(cv){
