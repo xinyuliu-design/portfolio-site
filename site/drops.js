@@ -4,7 +4,7 @@ var VS='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
 var FS=[
 'precision highp float;',
 'uniform vec2 R;uniform float T;uniform vec2 M;uniform float A;uniform sampler2D I;uniform float IA;uniform float HI;',
-'vec3 img(vec2 s){float sa=R.x/R.y;vec2 t=s;if(sa>IA){float v=IA/sa;t.y=1.-.22*(1.-v)-(1.-s.y)*v;}else{float v=sa/IA;t.x=(s.x-.5)*v+.5;}return texture2D(I,clamp(t,.001,.999)).rgb;}',
+'vec3 img(vec2 s){float sa=R.x/R.y;vec2 t=s;if(sa>IA){float v=IA/sa;t.y=1.-.22*(1.-v)-(1.-s.y)*v;}else{float v=sa/IA;t.x=(s.x-.5)*v+.5;}t=(t-vec2(.5,.62))/.74+vec2(.5,.62);vec2 e=smoothstep(0.,.12,t)*smoothstep(1.,.88,t);float m=e.x*e.y;return mix(vec3(.922,.922,.902),texture2D(I,clamp(t,.001,.999)).rgb,m);}',
 'float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}',
 'vec3 bp(float i){float t=T*.22+i*1.7;return vec3(sin(t*1.1+i)*1.15*A+.35,cos(t*.9+i*2.3)*.7-.05,sin(t*.7+i*1.3)*.6);}',
 'float map(vec3 q){float d=1e3;',
@@ -21,7 +21,7 @@ var FS=[
 ' vec2 sc=gl_FragCoord.xy/R;vec3 bg=HI>.5?img(sc):vec3(.918,.918,.902)-vec3(.03)*length(uv);vec3 col=bg;',
 ' if(hit>.5){vec3 q=ro+rd*t;vec3 n=nor(q);float fr=pow(1.-max(dot(n,-rd),0.),3.);',
 '  vec3 rl=env(reflect(rd,n));vec3 rf=env(refract(rd,n,.75));',
-'  vec3 rb=env(refract(rd,n,.86));if(HI>.5){vec3 r2=refract(rd,n,.72);vec2 o=(r2.xy-rd.xy)*.07;vec3 ti=img(sc+o);vec3 ti2=img(sc+o*1.08);rb=vec3(ti.r,mix(ti.g,ti2.g,.5),ti2.b);bg=rb;}float f2=pow(1.-max(dot(n,-rd),0.),3.2);col=mix(mix(bg,rb,.28),rl,.03+.68*f2);col=mix(col,bg*1.02,.12*(1.-f2));float fz=1.-max(dot(n,-rd),0.);col+=vec3(.10)*smoothstep(.6,.95,fz);if(HI>.5){col=mix(rb,rl,.02+.42*f2)+vec3(.05)*smoothstep(.7,.98,fz);}col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),80.)*.8;}',
+'  vec3 rb=env(refract(rd,n,.86));if(HI>.5){vec3 r2=refract(rd,n,.72);vec2 o=(r2.xy-rd.xy)*.07;rb=img(sc+o);bg=rb;}float f2=pow(1.-max(dot(n,-rd),0.),3.2);col=mix(mix(bg,rb,.28),rl,.03+.68*f2);col=mix(col,bg*1.02,.12*(1.-f2));float fz=1.-max(dot(n,-rd),0.);col+=vec3(.10)*smoothstep(.6,.95,fz);if(HI>.5){col=mix(rb,rl,.02+.42*f2)+vec3(.05)*smoothstep(.7,.98,fz);}col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),80.)*.8;}',
 ' col=clamp(col,0.,1.);gl_FragColor=vec4(col,1.);}'
 ].join('\n');
 function init(cv){
