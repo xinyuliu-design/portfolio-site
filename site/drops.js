@@ -20,7 +20,7 @@ var FS=[
 ' vec3 bg=vec3(.918,.918,.902)-vec3(.03)*length(uv);vec3 col=bg;',
 ' if(hit>.5){vec3 q=ro+rd*t;vec3 n=nor(q);float fr=pow(1.-max(dot(n,-rd),0.),3.);',
 '  vec3 rl=env(reflect(rd,n));vec3 rf=env(refract(rd,n,.75));',
-'  vec3 rb=env(refract(rd,n,.86));float f2=pow(1.-max(dot(n,-rd),0.),3.2);col=mix(mix(bg,rb,.42),rl,.02+.98*f2);col=mix(col,bg*1.02,.12*(1.-f2));col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),80.)*.8;}',
+'  vec3 rb=env(refract(rd,n,.86));float f2=pow(1.-max(dot(n,-rd),0.),3.2);col=mix(mix(bg,rb,.42),rl,.02+.98*f2);col=mix(col,bg*1.02,.12*(1.-f2));float fz=1.-max(dot(n,-rd),0.);col*=1.-.55*smoothstep(.82,.97,fz);col+=vec3(.06)*smoothstep(.55,.75,fz)*(1.-smoothstep(.8,.9,fz));col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),80.)*.8;}',
 ' col=clamp(col,0.,1.);gl_FragColor=vec4(col,1.);}'
 ].join('\n');
 function init(cv){
