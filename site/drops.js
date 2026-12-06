@@ -11,18 +11,18 @@ var FS=[
 ' d=smin(d,length(q-vec3(M*vec2(1.6*A,1.),.25))-.22,.45);',
 ' return d;}',
 'vec3 nor(vec3 q){vec2 e=vec2(.0015,0.);return normalize(vec3(map(q+e.xyy)-map(q-e.xyy),map(q+e.yxy)-map(q-e.yxy),map(q+e.yyx)-map(q-e.yyx)));}',
-'vec3 env(vec3 d){float y=d.y*.5+.5;vec3 c=mix(vec3(.03,.03,.036),vec3(.30,.31,.34),smoothstep(.35,1.,y));',
-' c+=vec3(1.)*smoothstep(.80,.97,dot(d,normalize(vec3(-.5,.6,.65))))*1.3;',
-' c+=vec3(.75,.8,.95)*smoothstep(.70,.95,dot(d,normalize(vec3(.85,.1,.5))))*.7;',
-' c+=vec3(.9)*smoothstep(.93,1.,dot(d,normalize(vec3(0.,-.2,1.))))*.5;',
-' c+=vec3(.5)*smoothstep(.02,0.,abs(d.y-.12))*.35;return c;}',
+"vec3 env(vec3 d){float y=d.y*.5+.5;vec3 c=mix(vec3(.80,.80,.78),vec3(.97,.97,.955),smoothstep(.0,1.,y));",
+" c*=1.-.92*smoothstep(.55,.85,dot(d,normalize(vec3(.9,.35,.25))));",
+" c*=1.-.90*smoothstep(.62,.9,dot(d,normalize(vec3(-.8,-.45,.35))));",
+" c*=1.-.85*smoothstep(.05,0.,abs(d.y+.18))*smoothstep(.2,.6,abs(d.x));",
+" c=max(c,vec3(.02));c+=vec3(1.)*smoothstep(.86,.98,dot(d,normalize(vec3(-.35,.75,.6))))*.8;return c;}",
 'void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ro=vec3(0.,0.,4.),rd=normalize(vec3(uv,-1.6));',
 ' float t=0.;float hit=0.;for(int i=0;i<72;i++){vec3 q=ro+rd*t;float d=map(q);if(d<.001){hit=1.;break;}t+=d;if(t>7.)break;}',
-' vec3 bg=vec3(.043,.043,.05)+vec3(.05,.055,.07)*(1.-length(uv)*.9);vec3 col=bg;',
+' vec3 bg=vec3(.918,.918,.902)-vec3(.03)*length(uv);vec3 col=bg;',
 ' if(hit>.5){vec3 q=ro+rd*t;vec3 n=nor(q);float fr=pow(1.-max(dot(n,-rd),0.),3.);',
 '  vec3 rl=env(reflect(rd,n));vec3 rf=env(refract(rd,n,.75));',
-'  float th=clamp(map(q-n*.25)*-4.,0.,1.);col=mix(rf*(.75-.25*th)+bg*.2,rl,.12+.88*fr);col+=vec3(.92,.95,1.)*pow(fr,2.5)*.45;}',
-' col=pow(col,vec3(.92));gl_FragColor=vec4(col,1.);}'
+'  vec3 rb=env(refract(rd,n,.72));col=mix(mix(bg,rb,.55)*.98,rl,.18+.82*fr);col+=vec3(1.)*pow(max(dot(reflect(rd,n),normalize(vec3(-.35,.75,.6))),0.),60.)*.9;}',
+' col=clamp(col,0.,1.);gl_FragColor=vec4(col,1.);}'
 ].join('\n');
 function init(cv){
   var gl=cv.getContext('webgl',{antialias:false,alpha:false});if(!gl)return;
