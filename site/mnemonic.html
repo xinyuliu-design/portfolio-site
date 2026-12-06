@@ -20,7 +20,7 @@ b,strong{font-weight:400;color:var(--ink);text-shadow:var(--glow)}
 .back:hover{color:var(--ink)}
 
 /* hero */
-.hero{padding:150px 0 40px}
+.hero{padding:150px 32px 40px}
 .kick{font-size:14px;font-weight:500;letter-spacing:.02em;color:var(--ink);margin-bottom:22px}
 h1{font:300 clamp(44px,6.4vw,92px)/1.02 Inter,sans-serif;letter-spacing:-.045em;color:var(--ink)}
 h1 em{font-size:1.06em}
@@ -198,7 +198,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .toc a.act{color:var(--ink)}.toc a.act::before{width:24px;opacity:1}
 .toc a span{opacity:0;transform:translateX(-4px);transition:opacity .25s,transform .25s;white-space:nowrap}.toc a.act span,.toc:hover a span{opacity:1;transform:none}.toc:hover{background:linear-gradient(90deg,var(--bg) 70%,transparent);}
 @media (max-width:1360px){.toc{display:none}}
-.tocred{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.tocred:hover{border-color:var(--ink)}#credits{scroll-margin-top:100px}
+.tocred{white-space:nowrap;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.tocred:hover{border-color:var(--ink)}#credits{scroll-margin-top:100px}
 .credits .foot{line-height:1.8}.credits .foot b{font-weight:500;color:var(--ink)}.credits .foot a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}.credits .foot a:hover{border-color:var(--ink)}
 .pg li{color:var(--mid)}.pg li b{font-weight:500;color:var(--ink)}
 .use4 figure{margin:0}.use4 figcaption{margin-top:10px;font-size:13px;color:var(--mid)}.use4 figcaption span{font-family:'Instrument Serif',serif;font-style:italic;font-size:16px;color:var(--ink);margin-right:8px}.use4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.use4 .slot{aspect-ratio:570/424}.use4 img{width:100%;height:100%;object-fit:cover;display:block}@media (max-width:760px){.use4{grid-template-columns:1fr 1fr}}
@@ -211,6 +211,13 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .polas .p3{transform:rotate(4deg) translateY(14px)}.polas .p3 img{object-position:35% 50%}
 .polas .pl:hover{transform:rotate(0) translateY(-6px) scale(1.04);box-shadow:0 2px 4px rgba(0,0,0,.08),0 28px 50px -22px rgba(0,0,0,.4);z-index:3}
 @media (max-width:760px){.polas{flex-direction:column;gap:24px}.polas .pl{width:80%!important}}
+/* type + rhythm pass */
+.p p{font-size:17px;line-height:1.65;color:var(--mid)}.p p b{color:var(--ink);font-weight:500}
+.num{font:500 13px/1.4 Inter,sans-serif!important;letter-spacing:.05em!important;color:var(--mid)!important;margin-bottom:18px!important}
+.ph3{font:500 22px/1.3 Inter,sans-serif!important;letter-spacing:-.015em!important;margin-bottom:12px!important}
+main>section{padding-top:150px}main>section.outcome{padding-top:110px}
+.part{margin-top:96px}
+h2{margin-bottom:8px}
 .slot.wh{background:transparent!important;padding:3.5% 4%;border-radius:0!important;box-shadow:inset 0 0 0 1.5px #8e8f8a!important;border:0!important}.slot.wh img{mix-blend-mode:multiply}
 .back{background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.12);color:var(--mid)}
 .card{background:rgba(255,255,255,.55)}
@@ -496,8 +503,7 @@ em,.s{text-shadow:none}
     <h3 class="ph3">Hardware · Seven channels, one glass</h3>
     <div class="p nw"><p>Transfer pumps for the base, peristaltic pumps for flavor, an Arduino in between. The body was modeled in Fusion 360 and 3D printed.</p></div>
     <div class="fig two"><div class="slot auto"><img src="mnemonic/bench.jpg" alt="Bench test of pumps, motor drivers and Arduino" loading="lazy"></div><div class="slot auto"><img src="mnemonic/cad.jpg" alt="CAD model of the enclosure" loading="lazy"></div></div>
-    <div class="fig"><div class="slot auto"><img src="mnemonic/machine.jpg" alt="The finished dispenser, front view with labels" loading="lazy"></div></div>
-    <div class="fig"><div class="slot auto"><img src="mnemonic/inside.jpg" alt="Inside the dispenser: pumps, pipette and flavor cartridge" loading="lazy"></div><div class="cap">Built by the team.</div></div>
+    <div class="fig two"><div class="slot auto"><img src="mnemonic/machine.jpg" alt="The finished dispenser, front view with labels" loading="lazy"></div><div class="slot auto"><img src="mnemonic/inside.jpg" alt="Inside the dispenser: pumps, pipette and flavor cartridge" loading="lazy"></div></div><div class="cap">Built by the team.</div>
   </div>
 </section>
 
@@ -565,7 +571,7 @@ var tl=new T.TextureLoader();tl.setCrossOrigin('anonymous');var n=0;function ok(
 var m1=tl.load(TX+'earth_atmos_2048.jpg',ok),m2=tl.load(TX+'earth_clouds_1024.png',ok);m1.anisotropy=8;
 var mat=new T.ShaderMaterial({uniforms:{m:{value:m1},c:{value:m2},L:{value:new T.Vector3(-.35,.75,.55).normalize()}},
 vertexShader:'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-fragmentShader:'uniform sampler2D m;uniform sampler2D c;uniform vec3 L;varying vec2 vU;varying vec3 vN;void main(){float g=dot(texture2D(m,vU).rgb,vec3(.3,.59,.11));float k=texture2D(c,vU).r;float l=mix(.955,.80,smoothstep(.13,.42,g));l=mix(l,.99,k*.55);float d=clamp(dot(vN,L),0.,1.);l*=.9+.1*d;float mu=max(vN.z,0.);l=mix(.83,l,smoothstep(0.,.18,mu));gl_FragColor=vec4(vec3(l),1.);}'});
+fragmentShader:'uniform sampler2D m;uniform sampler2D c;uniform vec3 L;varying vec2 vU;varying vec3 vN;void main(){vec3 N=normalize(vN);vec3 tx=texture2D(m,vU).rgb;float g=dot(tx,vec3(.3,.59,.11));float land=smoothstep(.12,.36,g);vec3 sea=vec3(.958,.956,.944);vec3 ground=mix(vec3(.80,.795,.78),vec3(.70,.695,.68),smoothstep(.3,.6,g));vec3 col=mix(sea,ground,land);float k=texture2D(c,vU).r;col=mix(col,vec3(.985,.983,.975),k*.42);float d=dot(N,L);col*=.80+.20*smoothstep(-.35,.6,d);vec3 V=vec3(0.,0.,1.);vec3 H=normalize(L+V);float sp=pow(max(dot(N,H),0.),60.)*(1.-land)*(1.-k);col+=vec3(.9)*sp*.35;float fr=pow(1.-max(N.z,0.),3.);col=mix(col,vec3(.995,.995,.99),fr*.55);float mu=max(N.z,0.);col=mix(vec3(.90,.90,.885),col,smoothstep(0.,.12,mu));gl_FragColor=vec4(col,1.);}'});
 var eg=new T.Group();eg.rotation.x=-.35;sc.add(eg);var s=new T.Mesh(new T.SphereGeometry(1,128,96),mat);eg.add(s);
 var W=0,H=0,vis=0,raf=0,t0=performance.now();
 function size(){var b=sg.getBoundingClientRect();if(!b.width)return;W=b.width;H=b.height;r.setSize(W,H,false);cam.left=-W/2;cam.right=W/2;cam.top=H/2;cam.bottom=-H/2;cam.updateProjectionMatrix();var R=Math.min(W*.44,640),P=W<810?120:170;eg.scale.setScalar(R);eg.position.set(0,-H/2+P-R,0)}
