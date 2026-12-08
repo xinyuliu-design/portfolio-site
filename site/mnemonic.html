@@ -137,7 +137,7 @@ section>.dec span{display:block;font-size:11px;letter-spacing:.06em;text-transfo
 .oc{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .oc div{border-radius:14px;padding:22px 20px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.55}
 .oc b{display:block;font-size:17px;margin-bottom:6px;color:var(--ink)}
-.outcome .fig{margin-top:24px}
+.outcome .fig{margin-top:32px}.outcome .pubw{margin-top:40px}.outcome .use4{gap:16px}.outcome .use4 figcaption{margin-top:12px}
 @media (max-width:760px){.oc{grid-template-columns:1fr}}
 
 .slot.auto{aspect-ratio:auto;background:#ededea}.slot.auto img{height:auto}
@@ -431,7 +431,7 @@ em,.s{text-shadow:none}
 .rf2 .rq{padding:0 0 44px;border-bottom:1px solid var(--line)}
 .rf2 .big{margin:0;font:300 clamp(28px,3.2vw,40px)/1.18 Inter,sans-serif;letter-spacing:-.03em;color:var(--ink);max-width:22em;text-wrap:balance}
 .rf2 .big em{font-size:1.1em;text-shadow:none}
-.rf2 .sm{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--mid)}
+.rf2 .sm{margin:14px 0 0;font-size:17px;line-height:1.6;color:var(--mid)}.rf2 .rk{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}.rf2 .rk>div{padding:20px 20px 22px;border-radius:14px;background:rgba(255,255,255,.5);box-shadow:inset 0 0 0 .5px rgba(0,0,0,.09),inset 0 1px 0 rgba(255,255,255,.8)}.rf2 .rk .k{display:block;font:500 11px/1.4 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}.rf2 .rk p{margin:0;font-size:16px;line-height:1.5;color:var(--mid)}.rf2 .rk b{font-weight:500;color:var(--ink)}@media (max-width:760px){.rf2 .rk{grid-template-columns:1fr}}
 .rf2 .re{padding:40px 0 44px;border-bottom:1px solid var(--line)}
 .rf2 .eh{margin:0 0 22px;font-size:20px;font-weight:500;letter-spacing:-.01em;color:var(--ink)}
 .rf2 .re ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;counter-reset:e}
@@ -656,10 +656,10 @@ h1 em{font-size:1.14em;letter-spacing:-.012em;margin:0 .02em 0 -.01em;color:#0c0
 
 <section id="s-reflection">
   <div class="num">05 · Reflection</div>
-  <h2>The best interface here was a <em>glass</em>.</h2>
+  <h2>This was never really about <em>drinks</em>.</h2>
   <div>
     <div class="rf2">
-      <div class="rq"><span class="lb">What I took away</span><p class="big">The hardest part of an AI product is the part nobody <em>sees</em>.</p><p class="sm">A storyboard made it visible faster than any screen.</p></div>
+      <div class="rq"><span class="lb">What I took away</span><p class="big">AI builds atmosphere effortlessly. Emotional <em>nuance</em> still needs a designer steering it.</p><div class="rk"><div><span class="k">Why I built it</span><p>We read emotions on screens, but never get to <b>taste</b> them.</p></div><div><span class="k">AI did well</span><p><b>Atmosphere.</b> Soft light, music and pauses made it feel alive.</p></div><div><span class="k">AI struggled</span><p><b>Nuance.</b> Tone and visuals drifted unless I kept correcting it.</p></div></div></div>
       <div class="re"><span class="lb">Ethics</span><p class="eh">A memory is personal data.</p>
         <ol><li><b>Stays private</b>Stories stay on the device, or are deleted after the pour.</li><li><b>Safe to pour</b>A zero-proof mode and an age check.</li><li><b>Stop anytime</b>A machine that reads grief lets people leave at any moment.</li></ol></div>
       <div class="rp"><div><span class="lb">Still open</span><p class="q">If a memory is about loss, should the drink taste bitter?</p></div><div><span class="lb">Next</span><ul><li>More flavors</li><li>Cross-cultural taste maps</li><li>A real recall study</li></ul></div></div>
@@ -730,5 +730,24 @@ var sg=document.querySelector('#blx-end .sg');if(sg&&!sg.dataset.lgx)go(sg);
 
 <script>(function(){var r=document.querySelectorAll('.dkr');if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('in')});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}})},{threshold:.6});r.forEach(function(e){o.observe(e)})})();</script><script>(function(){function btn(host,fn){var b=document.createElement('button');b.type='button';b.className='rpl';b.setAttribute('aria-label','Replay animation');b.textContent='↻';b.addEventListener('click',function(e){e.preventDefault();fn()});host.appendChild(b)}
 document.querySelectorAll('.slot.wh').forEach(function(sl){btn(sl,function(){sl.classList.remove('play');void sl.offsetWidth;sl.classList.add('play')})});
-var dk=document.querySelector('.dk');if(dk)btn(dk,function(){var r=dk.querySelectorAll('.dkr');r.forEach(function(e){e.classList.remove('in')});setTimeout(function(){r.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},i*120)})},350)});})();</script></body>
+var dk=document.querySelector('.dk');if(dk)btn(dk,function(){var r=dk.querySelectorAll('.dkr');r.forEach(function(e){e.classList.remove('in')});setTimeout(function(){r.forEach(function(e,i){setTimeout(function(){e.classList.add('in')},i*120)})},350)});})();</script><script>/* storyboard: frames fade in one by one */
+(function(){
+  var fig=document.querySelector('.fig.sb');
+  if(!fig||fig.dataset.reveal)return;
+  fig.dataset.reveal='1';
+  var frames=[].slice.call(fig.querySelectorAll('figure'));
+  if(!frames.length)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var css=document.createElement('style');
+  css.textContent='.fig.sb.rv figure{opacity:0;transform:translateY(18px) scale(.985);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}'+
+  '.fig.sb.rv.in figure{opacity:1;transform:none}';
+  document.head.appendChild(css);
+  frames.forEach(function(f,i){f.style.transitionDelay=(i*0.14)+'s'});
+  fig.classList.add('rv');
+  if(!('IntersectionObserver' in window)){fig.classList.add('in');return}
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){fig.classList.add('in');io.disconnect()}},{threshold:.25});
+  io.observe(fig);
+})();
+</script>
+</body>
 </html>
