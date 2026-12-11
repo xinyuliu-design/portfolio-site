@@ -236,7 +236,7 @@ addEventListener('resize',deck);setTimeout(deck,60);
 var M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],d=new Date();
 document.getElementById('dt').textContent=d.getDate()+' '+M[d.getMonth()]+" '"+String(d.getFullYear()).slice(2);
 (function(){var c=document.getElementById('ht'),x=c.getContext('2d'),S=320,R=150,im=new Image();im.onload=function(){var o=document.createElement('canvas');o.width=512;o.height=256;var ox=o.getContext('2d');ox.drawImage(im,0,0,512,256);var D=ox.getImageData(0,0,512,256).data;x.clearRect(0,0,S,S);var st=4.4,L=[-.55,.45,.7],ll=Math.hypot(L[0],L[1],L[2]);L=[L[0]/ll,L[1]/ll,L[2]/ll];x.fillStyle='#f2f2f0';
-for(var py=-R;py<=R;py+=st)for(var px=-R;px<=R;px+=st){var nx=px/R,ny=-py/R,r2=nx*nx+ny*ny;if(r2>1)continue;var nz=Math.sqrt(1-r2);var t=.35,cx=nx*Math.cos(t)+nz*Math.sin(t),cz=-nx*Math.sin(t)+nz*Math.cos(t);var lat=Math.asin(ny),lon=Math.atan2(cx,cz)-1.3;var u=((lon/(2*Math.PI)+.5)%1+1)%1,v=.5-lat/Math.PI;var k=((v*255|0)*512+(u*511|0))*4;var lum=(D[k]*.3+D[k+1]*.59+D[k+2]*.11)/255;var sh=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);var land=Math.max(0,Math.min(1,(lum-.13)/.2));land=land*land*(3-2*land);var b=Math.min(1,(.16+.84*land)*(.12+.88*sh)+Math.pow(Math.sqrt(r2),12)*.25);var rr=st*.5*Math.sqrt(b);if(rr<.35)continue;x.beginPath();x.arc(S/2+px,S/2+py,rr,0,6.283);x.fill()}};im.src='tex/day_4k.jpg'})();
+for(var py=-R;py<=R;py+=st)for(var px=-R;px<=R;px+=st){var nx=px/R,ny=-py/R,r2=nx*nx+ny*ny;if(r2>1)continue;var nz=Math.sqrt(1-r2);var t=.35,cx=nx*Math.cos(t)+nz*Math.sin(t),cz=-nx*Math.sin(t)+nz*Math.cos(t);var lat=Math.asin(ny),lon=Math.atan2(cx,cz)-1.3;var u=((lon/(2*Math.PI)+.5)%1+1)%1,v=.5-lat/Math.PI;var k=((v*255|0)*512+(u*511|0))*4;var lum=(D[k]*.3+D[k+1]*.59+D[k+2]*.11)/255;var sh=Math.max(0,nx*L[0]+ny*L[1]+nz*L[2]);var land=Math.max(0,Math.min(1,(lum-.13)/.2));land=land*land*(3-2*land);var b=Math.min(1,(.16+.84*land)*(.12+.88*sh)+Math.pow(Math.sqrt(r2),12)*.25);var rr=st*.5*Math.sqrt(b);if(rr<.35)continue;x.beginPath();x.arc(S/2+px,S/2+py,rr,0,6.283);x.fill()}};im.src='tex/day_2k.jpg'})();
 var tz='',city='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}city=(tz.split('/').pop()||'Earth').replace(/_/g,' ').toUpperCase();
 document.getElementById('from').textContent=city;document.getElementById('fromtag').textContent=city;
 document.getElementById('bt').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
@@ -305,16 +305,16 @@ const r=new T.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-perf
 r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
 const sc=new T.Scene();sc.background=new T.Color(0x000000);
 const cam=new T.PerspectiveCamera(38,2.75,.001,100);
-const LM=new T.LoadingManager();LM.onLoad=()=>document.documentElement.classList.add('earth-ready');const tl=new T.TextureLoader(LM),tx=n=>tl.load('tex/'+n);
-const AN=r.capabilities.getMaxAnisotropy();const day=tx('day_4k.jpg');day.colorSpace=T.SRGBColorSpace;day.anisotropy=AN;
-const lit=tx('night_4k.jpg');lit.colorSpace=T.SRGBColorSpace;lit.anisotropy=8;
+const LM=new T.LoadingManager();LM.onLoad=()=>{document.documentElement.classList.add('earth-ready');setTimeout(()=>{const hl=new T.TextureLoader();hl.load('tex/day_4k.jpg',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=r.capabilities.getMaxAnisotropy();PM.map=t;PM.needsUpdate=true});hl.load('tex/night_4k.jpg',t=>{t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;NL.uniforms.t.value=t})},400)};const tl=new T.TextureLoader(LM),tx=n=>tl.load('tex/'+n);
+const AN=r.capabilities.getMaxAnisotropy();const day=tx('day_2k.jpg');day.colorSpace=T.SRGBColorSpace;day.anisotropy=AN;
+const lit=tx('night_2k.jpg');lit.colorSpace=T.SRGBColorSpace;lit.anisotropy=8;
 const nrm=tx('earth_normal_2048.jpg'),spec=tx('earth_specular_2048.jpg'),clt=tx('clouds_4k.jpg');clt.anisotropy=AN;nrm.anisotropy=AN;
 const SUN=new T.Vector3(.35,.85,-.4).normalize();
 const sun=new T.DirectionalLight(0xffffff,2.6);sun.position.copy(SUN).multiplyScalar(10);sc.add(sun);
 sc.add(new T.AmbientLight(0x1a2240,.08));
 const E=new T.Group();sc.add(E);
 const G=new T.SphereGeometry(1,192,128);
-E.add(new T.Mesh(G,new T.MeshPhongMaterial({map:day,normalMap:nrm,normalScale:new T.Vector2(2.2,2.2),specularMap:spec,specular:new T.Color(0x2a3550),shininess:14})));
+const PM=new T.MeshPhongMaterial({map:day,normalMap:nrm,normalScale:new T.Vector2(2.2,2.2),specularMap:spec,specular:new T.Color(0x2a3550),shininess:14});E.add(new T.Mesh(G,PM));
 /* night lights only on the dark side */
 const NL=new T.ShaderMaterial({uniforms:{t:{value:lit},L:{value:SUN}},transparent:true,blending:T.AdditiveBlending,depthWrite:false,
  vertexShader:'varying vec2 vU;varying vec3 vN;void main(){vU=uv;vN=normalize((modelMatrix*vec4(normal,0.)).xyz);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
