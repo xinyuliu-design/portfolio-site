@@ -789,4 +789,27 @@ const la=40.71*DD,lo=-74*DD,cc=Math.cos(la),x=cc*Math.sin(lo-G.lon0),y0=Math.sin
 #vp.link:not(.on){width:34px!important;height:34px!important;background-size:34px 34px!important}
 #vp:not(.on) .tick{display:none!important}</style>
 <script>(function(){var l=null;function f(){var n=innerHeight+scrollY>document.documentElement.scrollHeight-130,p=document.querySelector('nav.pill.links'),r=p&&p.getBoundingClientRect(),k=n+'|'+(r?[Math.round(r.left),Math.round(r.top),Math.round(r.height)].join(','):'');if(k!==l){l=k;try{window.top.postMessage({atmLift:n,atmPill:r?[r.left,r.top,r.height]:null},'*')}catch(e){}}}addEventListener('scroll',f,{passive:true});addEventListener('resize',f);setInterval(f,800)})();</script>
+<style id="blx-lock">
+@media (hover:hover){#pv{display:none!important}}
+#lk{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:35;opacity:0;transition:opacity .16s}
+#lk.on{opacity:1}
+#lk i{position:absolute;width:12px;height:12px;border:0 solid rgba(238,241,247,.95);filter:drop-shadow(0 0 6px rgba(200,215,255,.55))}
+#lk i:nth-child(1){left:0;top:0;border-left-width:1.5px;border-top-width:1.5px}
+#lk i:nth-child(2){right:0;top:0;border-right-width:1.5px;border-top-width:1.5px}
+#lk i:nth-child(3){left:0;bottom:0;border-left-width:1.5px;border-bottom-width:1.5px}
+#lk i:nth-child(4){right:0;bottom:0;border-right-width:1.5px;border-bottom-width:1.5px}
+#lk b{position:absolute;left:0;bottom:100%;margin-bottom:8px;font:500 11px/1 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#eef1f7;white-space:nowrap;text-shadow:0 0 10px rgba(200,215,255,.45)}
+#lk.go b::after{content:"  \2197";opacity:.85}
+@media (hover:none){#lk{display:none}}
+</style>
+<div id="lk" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+<script>(function(){var hp=document.querySelector('.heroP'),lk=document.getElementById('lk');if(!hp||!lk||!matchMedia('(hover:hover)').matches)return;var lb=lk.querySelector('b');
+var M={harris:['No. 01 · Harris for President · 2024',1],baidu:['No. 02 · Baidu TeraBox · 2023',1],tiktok:['No. 03 · ByteDance · AIGC design'],un:['No. 04 · United Nations · Now'],harvard:['No. 05 · Harvard GSE · MEd'],sva:['No. 06 · SVA · BFA Design']};
+var GL='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/·+#',st=null,cur=null,E='cubic-bezier(.2,.9,.2,1)';
+function scr(t){clearInterval(st);var f=0,n=t.length;st=setInterval(function(){f++;var o='';for(var i=0;i<n;i++){var c=t[i];o+=(c===' '||i<f*1.8)?c:GL[(Math.random()*GL.length)|0]}lb.textContent=o;if(f*1.8>=n)clearInterval(st)},26)}
+function place(h,s){var r=h.getBoundingClientRect(),p=s?6:20;lk.style.left=(r.left-p)+'px';lk.style.top=(r.top-p+r.height*.08)+'px';lk.style.width=(r.width+p*2)+'px';lk.style.height=(r.height*.9+p*2)+'px'}
+hp.querySelectorAll('.hl').forEach(function(h){h.addEventListener('pointerenter',function(){cur=h;var m=M[h.dataset.k]||[''];lk.classList.toggle('go',!!m[1]);lk.style.transition='none';place(h,false);void lk.offsetWidth;lk.style.transition='opacity .16s,left .25s '+E+',top .25s '+E+',width .25s '+E+',height .25s '+E;lk.classList.add('on');requestAnimationFrame(function(){place(h,true)});scr(m[0])});
+h.addEventListener('pointerleave',function(){cur=null;lk.classList.remove('on');clearInterval(st)});
+h.addEventListener('click',function(){cur=null;lk.classList.remove('on')})});
+addEventListener('scroll',function(){if(cur)place(cur,true)},{passive:true});addEventListener('resize',function(){if(cur)place(cur,true)})})();</script>
 </body></html>
